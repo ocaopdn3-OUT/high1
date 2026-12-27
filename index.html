@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html lang="th"><head><meta charset="utf-8"><title>ติดตามอุปกรณ์ทำงานสูง</title>
+<html lang="th"><head><meta charset="utf-8">
+<script>
+// วางลิงก์ Web App ที่ลงท้ายด้วย /exec ระหว่างเครื่องหมาย ' ' บรรทัดล่างนี้
+window.WEBAPP='https://script.google.com/macros/s/AKfycbx8bhnbHzUrze3musIVUREFxzdGIXaQiJi6ckGtblVj-YQVnAudm4pQYYLlZ2Rnh_s/exec';
+</script><title>ติดตามอุปกรณ์ทำงานสูง</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
@@ -83,12 +87,11 @@ dialog header{padding:18px 24px;display:flex;justify-content:space-between;gap:1
 <header><div class="w"><b>ติดตามอุปกรณ์ทำงานสูง</b><nav aria-label="เมนูหลัก"><a href="#overview">ภาพรวมรายเดือน</a><a href="#year">สรุปทั้งปี</a><a href="#devices">รายการอุปกรณ์</a><a href="#letters">ทะเบียนหนังสือ</a></nav></div></header>
 <main class="w">
 <p id="net" class="note s" role="status" style="margin-bottom:24px" hidden></p>
-<div class="live s" id="live" style="margin-bottom:16px" hidden><span id="lmsg" class="mute" role="status"></span><button id="lrl">อ่านชีตอีกครั้ง</button><button id="lout" class="txt" hidden>เลิกเชื่อมต่อบนเครื่องนี้</button></div>
+<div class="live s" id="live" style="margin-bottom:16px" hidden><span id="lmsg" class="mute" role="status"></span><button id="lrl">อ่านชีตอีกครั้ง</button></div>
 <p id="nohub" class="note s" style="margin-bottom:20px" hidden></p>
 <div class="mon"><label class="f">เดือน<select id="mo"></select></label><label class="f">ปี<select id="yr"></select></label><label class="f">จุดรวมงาน<select id="oh"></select></label></div>
 <section id="v-overview"></section>
-<section id="gate" hidden><h1>เชื่อมต่อ Google Sheet</h1><p class="mute">ใส่ลิงก์และรหัสผ่านที่ตั้งไว้ใน Apps Script ของชีต เครื่องนี้จะจำไว้ให้ ไม่ต้องใส่ใหม่ทุกครั้ง</p>
-<form id="gf" class="step" novalidate style="max-width:640px"><label class="f">ลิงก์ Web App<input id="g-url" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label><label class="f">รหัสผ่าน<input id="g-pass" type="password" autocomplete="current-password"></label><div class="act"><button class="pri" id="g-go">เชื่อมต่อ</button><span id="g-msg" class="bad" role="status" style="align-self:center"></span></div></form></section>
+<section id="gate" hidden><h1>ยังไม่ได้ใส่ลิงก์เชื่อมชีต</h1><p>เปิดไฟล์ index.html แล้ววางลิงก์ Web App จาก Apps Script ในบรรทัดบนสุดที่เขียนว่า WEBAPP</p></section>
 <section id="v-devices" hidden>
 <h1>รายการอุปกรณ์</h1>
 <div class="filt"><label class="f">ค้นหา<input id="q" type="search" placeholder="รหัสอุปกรณ์ กฟฟ. เลขหนังสือ หรือสาเหตุ"></label>
@@ -101,7 +104,7 @@ dialog header{padding:18px 24px;display:flex;justify-content:space-between;gap:1
 <section id="v-letters" hidden></section>
 <section id="v-year" hidden></section>
 </main>
-<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status"></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog><dialog id="pw" aria-labelledby="pwt"><header><h2 id="pwt">รหัสสำหรับบันทึก</h2></header><form id="pf" class="body" novalidate style="display:grid;gap:14px"><label class="f">รหัสผ่าน<input id="p-in" type="password" autocomplete="current-password"></label><p id="p-msg" class="bad" role="status" style="margin:0"></p><div class="act"><button class="pri">ใช้รหัสนี้</button><button type="button" id="p-no">ยกเลิก</button></div></form></dialog><div id="toast" role="status"></div>
 <script type="application/json" id="data">null</script>
 <script>
 {
@@ -194,8 +197,12 @@ const viaClaude={
  async read(){const s=((await gs('get_spreadsheet',{fields:['sheets.properties.sheetId','sheets.properties.title']})).sheets||[]).map(x=>x.properties),A=x=>"'"+x.title.replace(/'/g,"''")+"'!",mp=s.find(x=>x.sheetId===256900);let Y=s.filter(x=>/^ปี\s*25\d\d$/.test(x.title.trim())).sort((a,b)=>a.title.localeCompare(b.title));if(!Y.length)Y=s.filter(x=>!x.sheetId);if(!Y.length||!mp)throw Error('no tab');
   const[b,...a]=await Promise.all([gs('get_values',{range:A(mp)+'N2:O'}),...Y.map(x=>gs('get_values',{range:A(x)+'A1:L'}))]);return{raw:Y.map((x,i)=>({s:A(x),v:a[i].values||[]})),map:b.values||[]}},
  async write(x,v){if(x.m!=v)await gs('update_values',{range:x.s+'L'+(x.r+1),values:[[v?"'"+v:'']]});if(x.tick!=!!v)await gs('update_values',{range:x.s+'A'+(x.r+2),values:[[!!v]]})}};
-const LS='trip-tracker';let conf=null;try{conf=JSON.parse(localStorage.getItem(LS))}catch{}
-async function post(o){const a=new AbortController,T=setTimeout(()=>a.abort(),45000);try{const x=await(await fetch(conf.url,{method:'POST',body:JSON.stringify({pass:conf.pass,...o}),signal:a.signal})).json();if(x.err)throw Object.assign(Error(x.err),{code:x.err});return x}finally{clearTimeout(T)}}
+const URLX=window.WEBAPP||'',LS='trip-pass';let pass='',LOCK=true;try{pass=localStorage.getItem(LS)||''}catch{}
+const setPass=v=>{pass=v;try{v?localStorage.setItem(LS,v):localStorage.removeItem(LS)}catch{}};
+// ดูข้อมูลได้ทันที ถามรหัสเฉพาะตอนบันทึกครั้งแรกของเครื่อง
+function unlock(){if(CLAUDE||!LOCK||pass)return Promise.resolve(true);return new Promise(ok=>{const d=$('pw');let done=false;$('p-in').value=$('p-msg').textContent='';$('p-no').onclick=()=>d.close();d.onclose=()=>ok(done);
+ $('pf').onsubmit=async ev=>{ev.preventDefault();ev.stopPropagation();const v=$('p-in').value,m=s=>$('p-msg').textContent=s;if(!v)return m('ใส่รหัสผ่าน');m('กำลังตรวจสอบ…');pass=v;try{await post({op:'check'});setPass(v);done=true;d.close()}catch(x){pass='';m(x.code?hint(x):'ตรวจสอบรหัสไม่ได้ ลองอีกครั้ง')}};d.showModal()})}
+async function post(o){const a=new AbortController,T=setTimeout(()=>a.abort(),45000);try{const x=await(await fetch(URLX,{method:'POST',body:JSON.stringify({pass,...o}),signal:a.signal})).json();if(x.err=='pass')setPass('');if(x.err)throw Object.assign(Error(x.err),{code:x.err});return x}finally{clearTimeout(T)}}
 const viaScript={read:()=>post({op:'read'}),write:(x,v)=>post({op:'num',tab:x.s,row:x.r+1,n:x.no,id:x.id,was:x.m,memo:v})};
 const src=CLAUDE?viaClaude:viaScript;
 function adopt(raw,map){const D=parse(raw,map);if(!Object.keys(D).length)throw Error('empty');const old=last();DATA=D;MAP=map;LIVE=true;month(D[CUR]&&(picked||CUR!=old)?CUR:last());sync()}
@@ -203,7 +210,7 @@ function adopt(raw,map){const D=parse(raw,map);if(!Object.keys(D).length)throw E
 async function toSheet(jobs){const all=x=>Object.values(parse(x.raw,x.map)).flatMap(d=>d.c),find=(v,c)=>v.find(x=>x.k==c.k&&x.id==c.id),v=all(await src.read()),bad=[];
  for(const j of jobs){const s=find(v,j.c);if(!s||s.m&&s.m!=j.memo&&s.m!=j.was){bad.push(j.c);continue}if(s.m!=j.memo||s.tick!=!!j.memo)await src.write(s,j.memo)}
  const x=await src.read(),z=all(x);for(const j of jobs)if(!bad.includes(j.c)){const s=find(z,j.c);if(!s||s.m!=j.memo||s.tick!=!!j.memo)bad.push(j.c)}adopt(x.raw,x.map);return bad}
-const hint=x=>x?.code=='pass'?'รหัสผ่านไม่ถูกต้อง':x?.code=='setup'?'ยังไม่ได้ตั้งรหัสผ่านใน Apps Script (อย่างน้อย 8 ตัวอักษร)':x?.code=='moved'?'แถวในชีตเพิ่งเปลี่ยน กดอ่านชีตอีกครั้งแล้วลองใหม่':x?.code=='sheet'?'Apps Script หาแท็บข้อมูลในชีตไม่พบ':CLAUDE?'ตรวจสอบว่าเชื่อมต่อ Google Sheets และอนุญาตให้หน้านี้ใช้แล้ว':'ตรวจสอบอินเทอร์เน็ต ลิงก์ Web App และการตั้งค่าผู้มีสิทธิ์เข้าถึงเป็น "ทุกคน"';
+const hint=x=>x?.code=='pass'?'รหัสผ่านไม่ถูกต้อง':x?.code=='setup'?'ยังไม่ได้ตั้งรหัสผ่านใน Apps Script (อย่างน้อย 8 ตัวอักษร)':x?.code=='moved'?'แถวในชีตเพิ่งเปลี่ยน กดอ่านชีตอีกครั้งแล้วลองใหม่':x?.code=='sheet'?'Apps Script หาแท็บข้อมูลในชีตไม่พบ':CLAUDE?'ตรวจสอบว่าเชื่อมต่อ Google Sheets และอนุญาตให้หน้านี้ใช้แล้ว':'ตรวจสอบอินเทอร์เน็ต ลิงก์ Web App ในไฟล์ index.html และการตั้งค่าผู้มีสิทธิ์เข้าถึงเป็น "ทุกคน"';
 const why=x=>{console.warn(x);return'ยังส่งลงชีตไม่ได้ '+hint(x)};
 async function send(a){const jobs=a.map(c=>({c,memo:R[c.n].memo,was:inSheet(c),doc:R[c.n]}));try{const bad=await toSheet(jobs);for(const j of jobs)if(!bad.includes(j.c))await db.doc('replies/'+j.c.k).set({...j.doc,sh:j.memo});
   return bad.length?`ไม่ได้ลงชีต ${bad.length} รายการ เพราะในชีตมีเลขอื่นอยู่แล้วหรือหาแถวไม่พบ: ${bad.map(c=>c.id).join(', ')}`:`ส่งเลขลงชีตแล้ว ${a.length} รายการ`}catch(x){return why(x)}}
@@ -217,7 +224,7 @@ function numForm(){const L=N.hub?C.filter(c=>c.h==N.hub&&(!memo(c)||N.edit&&memo
 const numFor=(h,a,ed)=>{const r=a.map(c=>R[c.n]).find(x=>x?.memo)||{};N={hub:h,edit:ed||'',ids:Object.fromEntries(a.map(c=>[c.n,true])),rn:r.rn||(ed&&!own(a[0])?a[0].m:''),rd:r.rd||''};location.hash='letters';route();setTimeout(()=>{$('nf').scrollIntoView({block:'center'});$('n-rn').focus({preventScroll:true})},60)};
 async function saveNum(){const a=C.filter(c=>c.h==N.hub&&N.ids[c.n]),bad=(m,id)=>{$('nm').textContent=m;$(id)?.focus()};if(busy)return;
  if(!N.hub)return bad('เลือกจุดรวมงานก่อน','n-hub');if(!N.rn.trim())return bad('ใส่เลขรับหนังสือ','n-rn');if(!a.length)return bad('เลือกอุปกรณ์อย่างน้อย 1 รายการ');if(!db||!ready)return bad('ยังเชื่อมต่อฐานข้อมูลไม่ได้ ลองอีกครั้ง');
- busy=true;const n=N,no=[],rn=n.rn.trim(),o=n.edit&&a.find(own),num=o?memo(o):rn;for(const c of a)try{const v={...(R[c.n]||{}),sh:inSheet(c),n:c.n,id:c.id,hub:c.h,memo:num,rn,rd:n.rd,at:new Date().toISOString()};await db.doc('replies/'+c.k).set(v);R[c.n]=RA[c.k]=v}catch(x){console.warn(x);no.push(c)}
+ if(!await unlock())return;busy=true;const n=N,no=[],rn=n.rn.trim(),o=n.edit&&a.find(own),num=o?memo(o):rn;for(const c of a)try{const v={...(R[c.n]||{}),sh:inSheet(c),n:c.n,id:c.id,hub:c.h,memo:num,rn,rd:n.rd,at:new Date().toISOString()};await db.doc('replies/'+c.k).set(v);R[c.n]=RA[c.k]=v}catch(x){console.warn(x);no.push(c)}
  busy=false;if(no.length)return bad(`บันทึกไม่สำเร็จ ${no.length} รายการ ตรวจสอบว่าคุณมีสิทธิ์แก้ไขแล้วลองอีกครั้ง`);N=noN();toast('บันทึกแล้ว กำลังส่งเลขลงชีต…');lettersV();const b=a.filter(c=>R[c.n].sh!==R[c.n].memo);toast(`บันทึกแล้ว ${a.length} รายการ `+(b.length?await send(b):''));lettersV()}
 
 // ---------- รายละเอียด ----------
@@ -253,7 +260,7 @@ function yearV(){const op=$('v-year').querySelector('details')?.open;const y=CUR
 // ---------- การทำงาน ----------
 const V={overview,year:yearV,devices,letters:lettersV};
 const view=()=>{const h=location.hash.slice(1);return V[h]?h:'overview'};
-function route(){if(!C){for(const k in V)$('v-'+k).hidden=true;document.querySelectorAll('.mon,nav').forEach(x=>x.hidden=true);$('gate').hidden=!!conf;return}
+function route(){if(!C){for(const k in V)$('v-'+k).hidden=true;document.querySelectorAll('.mon,nav').forEach(x=>x.hidden=true);$('gate').hidden=CLAUDE||!!URLX;return}
  $('gate').hidden=true;document.querySelectorAll('.mon,nav').forEach(x=>x.hidden=false);const v=view();for(const k in V)$('v-'+k).hidden=k!=v;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('mo').parentElement.hidden=v=='year';$('oh').parentElement.hidden=v!='overview';V[v]();scrollTo(0,0);}
 // ข้อมูลใหม่เข้ามา: ไม่วาดทับช่องที่กำลังพิมพ์
 function refresh(){if(!C)return;const v=view();if(v=='letters'&&document.activeElement?.matches('input,select,textarea'))return;V[v]();if($('dlg').open&&!ask)detail()}
@@ -263,13 +270,13 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  else if(s.find){F.q=s.find;F.h=F.w=F.s='';sync();location.hash='devices';route()}
  else if(s.numc){const c=C.find(c=>c.n==s.numc),k=memo(c);$('dlg').close();numFor(c.h,k?C.filter(x=>x.h==c.h&&memo(x)==k):[c],k)}
  else if('ask'in s){ask=true;detail()}else if('nodel'in s){ask=false;detail()}
- else if(s.del){b.disabled=true;const c=C.find(c=>c.n==s.del),k=c.k,back=own(c)?c.m:'';let m='';try{if(inSheet(c)!=back){toast('กำลังลบเลขในชีต…');try{if((await toSheet([{c,memo:back,was:inSheet(c)}])).length)m='ยังไม่ได้ลบ เพราะเลขในชีตไม่ตรงกับที่หน้านี้เคยส่ง ตรวจสอบในชีตก่อน'}catch(x){m='ยังไม่ได้ลบ '+why(x)}}
+ else if(s.del){if(!await unlock())return;b.disabled=true;const c=C.find(c=>c.n==s.del),k=c.k,back=own(c)?c.m:'';let m='';try{if(inSheet(c)!=back){toast('กำลังลบเลขในชีต…');try{if((await toSheet([{c,memo:back,was:inSheet(c)}])).length)m='ยังไม่ได้ลบ เพราะเลขในชีตไม่ตรงกับที่หน้านี้เคยส่ง ตรวจสอบในชีตก่อน'}catch(x){m='ยังไม่ได้ลบ '+why(x)}}
   if(!m){await db.doc('replies/'+k).delete();m='ลบเลขรับแล้ว'}}catch{m='ลบไม่สำเร็จ ลองอีกครั้ง'}toast(m);ask=false;detail()}
  else if(s.copyl){const[k,a]=letters()[s.copyl];copy(`${own(a[0])?'หนังสือเลขที่':'เลขรับหนังสือ'} ${k}\n`+a.map(line).join('\n'),'คัดลอกสรุปแล้ว')}
  else if(s.editl){const[k,a]=letters()[s.editl];numFor(a[0].h,a.filter(c=>c.h==a[0].h),k)}
  else if(s.remind){const a=C.filter(c=>c.h==s.remind&&!memo(c));copy(`ขอติดตามผลการตรวจสอบและหนังสือตอบกลับกรณีอุปกรณ์ทำงานสูง เดือน${MS}\n${s.remind} ค้างตอบ ${a.length} รายการ\n`+a.map(c=>`- ${c.id} สัปดาห์ ${W[c.w]} ทำงาน ${c.e.length} ครั้ง ยังไม่พบสาเหตุ ${c.e.length-nf(c)} เหตุการณ์`).join('\n'),'คัดลอกข้อความติดตามแล้ว')}
- else if(b.id=='lrl')load();else if(b.id=='lout'){localStorage.removeItem(LS);location.reload()}else if(s.goto){picked=true;month(s.goto);sync();location.hash='overview'}
- else if(b.id=='snd'){b.disabled=true;toast('กำลังส่งเลขลงชีต…');toast(await send(unsent()));lettersV()}
+ else if(b.id=='lrl')load();else if(s.goto){picked=true;month(s.goto);sync();location.hash='overview'}
+ else if(b.id=='snd'){if(!await unlock())return;b.disabled=true;toast('กำลังส่งเลขลงชีต…');toast(await send(unsent()));lettersV()}
  else if(b.id=='ncl'){N=noN();lettersV()}
  else if(b.id=='tsv')copy(tsv(),'คัดลอกแล้ว วางใน Google Sheets ได้เลย');
 });
@@ -279,8 +286,8 @@ document.addEventListener('input',ev=>{const t=ev.target,s=t.dataset;
  if(t.id=='mo'||t.id=='yr'){let k=$('yr').value+'-'+$('mo').value;if(!DATA[k])k=Object.keys(DATA).filter(x=>x.startsWith($('yr').value)).sort().at(-1);N=noN();F.h=F.w='';picked=true;month(k);sync();route();$(t.id).focus();keep();return}
  if(s.n){N[s.n]=t.value;keep();if(s.n=='hub'){N.ids={};$('nf').outerHTML=numForm();$('n-hub').focus()}return}
  if(s.nid)N.ids[s.nid]=t.checked});
-document.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target;if(f.id=='nf')return saveNum();if(f.id=='gf')return connect();
- const i=f.dataset.circ;if(i==null)return;if(!db||!ready)return toast('ยังเชื่อมต่อฐานข้อมูลไม่ได้');const b=f.querySelector('button');b.disabled=true;
+document.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target;if(f.id=='nf')return saveNum();
+ const i=f.dataset.circ;if(i==null)return;if(!db||!ready)return toast('ยังเชื่อมต่อฐานข้อมูลไม่ได้');if(!await unlock())return;const b=f.querySelector('button');b.disabled=true;
  try{await db.doc('circulars/'+P+'w'+i).set({w:+i,no:$('cn'+i).value.trim(),sent:$('cs'+i).value,due:$('cd'+i).value});toast('บันทึกหนังสือเวียนแล้ว')}catch{toast('บันทึกไม่สำเร็จ ตรวจสอบสิทธิ์แล้วลองอีกครั้ง')}b.disabled=false});
 $('dlg').addEventListener('click',ev=>{if(ev.target==$('dlg'))$('dlg').close()});
 const sync=()=>{$('q').value=F.q;$('fh').value=F.h;$('oh').value=F.o;$('fw').value=F.w;$('fs').value=F.s};
@@ -298,16 +305,14 @@ const hot=window.claude?.hot;hot?.snapshot?.(stateOf);hot?.ready?hot.ready(boot)
 // ---------- อ่านชีต ----------
 let loading=false,loadedAt=0;
 async function load(){if(loading)return;loading=true;$('live').hidden=false;$('lrl').disabled=true;$('lmsg').textContent='กำลังอ่านข้อมูลล่าสุดจากชีต…';let err=null;
- try{const x=await src.read(),first=!C;if(!CLAUDE)store.fill(x.docs||{});adopt(x.raw,x.map);loadedAt=Date.now();if(first)route();else refresh();$('lmsg').textContent='ข้อมูลจากชีต อ่านเมื่อ '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.'}
+ try{const x=await src.read(),first=!C;if(!CLAUDE){LOCK=x.lock!==false;store.fill(x.docs||{})}adopt(x.raw,x.map);loadedAt=Date.now();if(first)route();else refresh();$('lmsg').textContent='ข้อมูลจากชีต อ่านเมื่อ '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.'}
  catch(x){console.warn(x);err=x;$('lmsg').textContent='อ่านชีตไม่ได้ '+(C?'แสดงข้อมูลที่มีอยู่ก่อนหน้า ':'')+hint(x)}
- $('lrl').disabled=loading=false;$('lout').hidden=CLAUDE||!conf;return err}
+ $('lrl').disabled=loading=false;return err}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&loadedAt&&Date.now()-loadedAt>300000)load()});
 // ฐานข้อมูลของหน้าที่อยู่นอก Claude: เก็บในแท็บ ข้อมูลหน้าเว็บ ของชีต ผ่าน Apps Script
 const store={S:{},fill(o){this.S=o;this.fire()},fire(){const p=x=>Object.fromEntries(Object.entries(this.S).filter(([k])=>k.startsWith(x+'/')).map(([k,v])=>[k.slice(x.length+1),v]));RA=Object.fromEntries(Object.entries(p('replies')).filter(([,v])=>v?.memo));ZA=p('circulars');if(C)shared();refresh()},
  doc(k){return{set:async v=>{await post({op:'doc',key:k,data:v});this.S[k]=v;this.fire()},delete:async()=>{await post({op:'doc',key:k,data:null});delete this.S[k];this.fire()}}}};
-async function connect(){const url=$('g-url').value.trim(),pass=$('g-pass').value,m=s=>$('g-msg').textContent=s;if(!/^https:\/\/script\.google\.com\/\S+\/exec$/.test(url))return m('ลิงก์ต้องขึ้นต้นด้วย https://script.google.com และลงท้ายด้วย /exec');if(!pass)return m('ใส่รหัสผ่าน');
- $('g-go').disabled=true;m('กำลังเชื่อมต่อ…');conf={url,pass};const x=await load();$('g-go').disabled=false;if(x){conf=null;$('live').hidden=true;$('lout').hidden=true;return m('เชื่อมต่อไม่สำเร็จ '+hint(x))}try{localStorage.setItem(LS,JSON.stringify(conf))}catch{}m('')}
-(async()=>{if(!CLAUDE){db=store;ready=true;if(conf&&await load()&&!C){$('gate').hidden=false;$('g-url').value=conf.url}return}
+(async()=>{if(!CLAUDE){db=store;ready=true;if(URLX)load();return}
  const off='ยังเชื่อมต่อฐานข้อมูลไม่ได้ เลขรับที่บันทึกเพิ่มอาจยังไม่แสดง';load();
  const T=setTimeout(()=>net(off),10000);
  try{db=await window.claude.use('db')||null}catch{}
