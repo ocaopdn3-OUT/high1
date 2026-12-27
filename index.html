@@ -8,10 +8,10 @@ window.WEBAPP='https://script.google.com/macros/s/AKfycbx8bhnbHzUrze3musIVUREFxz
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
 <style>
-/* โทเคนของระบบดีไซน์: ม่วง = ตอบกลับแล้ว, ทอง = พบสาเหตุ, วงโปร่ง = ยังไม่พบ, แดง = เกินกำหนด/ผิดพลาด */
+/* โทเคนของระบบดีไซน์: เขียว = ตอบกลับแล้ว, ขาว = ยังไม่ตอบกลับ, ทอง = พบสาเหตุ, วงโปร่ง = ยังไม่พบ, แดง = ผิดพลาด */
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#17101a);--panel:light-dark(#f6f2f6,#221826);--ink:light-dark(#231527,#f3ebf4);--mute:light-dark(#65566a,#b9a9be);
---line:light-dark(#ddd2df,#42334a);--bar:light-dark(#5b1463,#3b0e42);--done:light-dark(#5b1463,#74297d);--link:light-dark(#7a1f84,#dc9ee5);
+--line:light-dark(#ddd2df,#42334a);--bar:light-dark(#5b1463,#3b0e42);--done:light-dark(#5b1463,#74297d);--yes:#1a7f45;--no:#fff;--noink:#231527;--link:light-dark(#7a1f84,#dc9ee5);
 --gold:#f5b81c;--goldline:light-dark(#9a6b00,#f5b81c);--ring:light-dark(#a596a9,#85748b);--red:light-dark(#b3201b,#ff9189);--field:light-dark(#fff,#17101a);--r:8px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 [hidden]{display:none!important}*{box-sizing:border-box;min-width:0}
@@ -33,39 +33,38 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--done
 label.f{display:grid;gap:4px;align-content:start;font-weight:500;font-size:15px}label.f>*{font-weight:400;font-size:16px}
 /* จุดเหตุการณ์ */
 .dots{display:inline-flex;flex-wrap:wrap;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ring);flex:none}.dots i.y{background:var(--gold);border-color:var(--goldline)}
-.on .dots i{border-color:#d9b9dd}.on .dots i.y{border-color:var(--gold)}
+.on .dots i{border-color:#cfe8d8}.on .dots i.y{border-color:var(--gold)}
 .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
-.split{display:flex;height:22px;border-radius:4px;overflow:hidden;border:1px solid var(--ring);margin-block:8px}.split i{background:var(--done)}
+.split{display:flex;height:22px;border-radius:4px;overflow:hidden;border:1px solid var(--ring);margin-block:8px}.split{background:var(--no)}.split i{background:var(--yes)}
 .pair{display:flex;justify-content:space-between;gap:16px}.pair b{font-size:26px;line-height:1.3;display:block}.pair span:last-child{text-align:end}
-.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;align-items:center}.key span{display:inline-flex;gap:8px;align-items:center}.key em{width:30px;height:18px;border-radius:4px;border:1px solid var(--ring)}.key em.d{background:var(--done);border-color:var(--done)}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;align-items:center}.key span{display:inline-flex;gap:8px;align-items:center}.key em{width:30px;height:18px;border-radius:4px;border:1px solid var(--ring)}.key em.d{background:var(--yes);border-color:var(--yes)}.key em.nr{background:var(--no)}
 
 .mon{display:flex;gap:12px;margin-bottom:24px}.mon label:first-child{width:240px}label.f[hidden]{display:none!important}.mon label:nth-child(2){width:120px}.mon label:last-child{width:240px}@media(max-width:620px){.mon{flex-wrap:wrap}.mon label:first-child{flex:1;width:auto}.mon label:last-child{width:100%}}.chip .n{font-weight:400;opacity:.8}
 /* ผังจุดรวมงาน x สัปดาห์ */
 .row{display:grid;grid-template-columns:170px repeat(var(--wk,4),minmax(0,1fr));gap:10px;padding-block:10px;border-top:1px solid var(--line)}.row.h{border:0;font-weight:600;padding-bottom:4px}.row.h small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .hub b{font-weight:600;display:block}.cell{display:grid;gap:6px;align-content:start}.cell>small{display:none}
-.chip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;width:100%;padding:6px 10px;text-align:start;font-size:14px;font-weight:500;border-color:var(--ring)}
-.chip.on{background:var(--done);border-color:var(--done);color:#fff}.chip.late{border:2px solid var(--red)}
+.chip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;width:100%;padding:6px 10px;text-align:start;font-size:14px;font-weight:500;border-color:var(--ring);background:var(--no);color:var(--noink)}
+.chip.on{background:var(--yes);border-color:var(--yes);color:#fff}
 /* สรุปทั้งปี */
-.fig{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border-radius:var(--r);overflow:hidden}.fig div{background:var(--panel);padding:16px 20px}.fig b{display:block;font-size:36px;line-height:1.2;font-weight:600}.fig small{display:block;color:var(--mute);font-size:14px}.fig .hi{background:var(--done);color:#fff}.fig .hi small{color:#fff}
+.fig{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border-radius:var(--r);overflow:hidden}.fig div{background:var(--panel);padding:16px 20px}.fig b{display:block;font-size:36px;line-height:1.2;font-weight:600}.fig small{display:block;color:var(--mute);font-size:14px}.fig .hi{background:var(--yes);color:#fff}.fig .hi small{color:#fff}
 .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;border-bottom:2px solid var(--ring)}.cols button{position:relative;display:flex;flex-direction:column;justify-content:end;align-items:stretch;gap:2px;height:240px;min-height:0;padding:0;border:0;border-radius:0;background:none;cursor:default}
 .cols button.go{cursor:pointer}.cols button.go:hover{background:var(--panel)}.cols b{text-align:center;font-weight:600;font-size:15px}.cols i{display:block;width:min(100%,40px);margin-inline:auto;flex:none}.cols i:first-of-type{border-radius:4px 4px 0 0}
-.c1{background:var(--gold)}.c2{background:var(--ring)}.c3{background:var(--done)}.c4{background:light-dark(#ccbbcf,#7b6a80)}
+.c1{background:var(--gold)}.c2{background:var(--ring)}.c3{background:var(--yes)}.c4{background:var(--no);border:1px solid var(--ring)}
 .cols button[data-tip]:is(:hover,:focus-visible)::after{content:attr(data-tip);white-space:pre;position:absolute;z-index:3;bottom:calc(100% - 40px);left:50%;translate:-50%;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:6px;font-size:14px;text-align:start;pointer-events:none}.cols button:nth-child(n+10)[data-tip]::after{left:auto!important;right:0;translate:none!important}
 .mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:13px;text-align:center;color:var(--mute)}.mlab .y{color:var(--ink);font-weight:600}
 .scroll{overflow-x:auto}.heat th,.heat td{padding:6px 4px;text-align:center;white-space:nowrap}.heat th:first-child,.heat td:first-child{text-align:start;padding-right:12px;font-weight:600;color:var(--ink)}.heat td{height:44px}.heat .q{border-radius:4px;display:grid;place-items:center;height:32px;min-width:34px;color:var(--mute)}
 .h1{background:light-dark(#f1e4f3,#3a2540);color:var(--ink)!important}.h2{background:light-dark(#dcbde0,#5a2d63);color:var(--ink)!important}.h3{background:var(--done);color:#fff!important;font-weight:600}.heat tr.sum td{border-top:2px solid var(--ink);border-bottom:0;font-weight:600}
 .live{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}summary{cursor:pointer;min-height:44px;font-size:20px;font-weight:600;align-content:center}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;padding-top:28px;align-items:start}.two>div{display:grid;gap:14px}
-.bars{display:grid;gap:14px}.bars div{display:grid;grid-template-columns:1fr auto;gap:2px 12px}.bars i{grid-column:1/-1;height:12px;border-radius:0 4px 4px 0;background:var(--gold);border:1px solid var(--goldline)}
 .rep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:8px 0;border:0;border-top:1px solid var(--line);border-radius:0;width:100%;text-align:start}
 .wk{display:flex;gap:4px}.wk i{font-style:normal;width:34px;height:30px;display:grid;place-items:center;border-radius:4px;font-size:14px;color:var(--mute);background:var(--panel)}.wk i.y{background:var(--done);color:#fff;font-weight:600}
 .filt{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:12px}
 table{border-collapse:collapse;width:100%}th{text-align:start;font-weight:500;font-size:14px;color:var(--mute);padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}
 td .txt{white-space:nowrap;font-weight:600;padding-inline:0;justify-content:start}
-.tag{display:inline-block;padding:2px 10px;border-radius:4px;font-size:14px;border:1px solid var(--ring);white-space:nowrap}.tag.on{background:var(--done);border-color:var(--done);color:#fff}.tag.late{border-color:var(--red);color:var(--red)}
+.tag{display:inline-block;padding:2px 10px;border-radius:4px;font-size:14px;border:1px solid var(--ring);white-space:nowrap}.tag.no{background:var(--no);color:var(--noink)}.tag.on{background:var(--yes);border-color:var(--yes);color:#fff}
 .let{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.let>header{padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}.let>header b{font-size:20px;display:block;overflow-wrap:anywhere}.let>div{padding:8px 20px 14px}
 .let li,.ev{border-top:1px solid var(--line)}ul{list-style:none;margin:0;padding:0}.let li:first-child{border:0}.let li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding-block:4px}
-.circ{display:grid;grid-template-columns:130px 2fr 1fr 1fr auto;gap:12px;align-items:end;padding-block:12px;border-top:1px solid var(--line)}
+.circ{display:grid;grid-template-columns:130px 2fr 1fr auto;gap:12px;align-items:end;padding-block:12px;border-top:1px solid var(--line)}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding-top:20px;border-top:2px solid var(--ink);display:grid;gap:16px}
 .box{border:1px solid var(--line);border-radius:var(--r);padding:4px 16px}.box.sel{border-color:var(--link)}.box>label{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;min-height:48px;cursor:pointer}.box>label b{font-weight:600}
 .ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding-block:12px;align-items:start}.ev .full{grid-column:1/-1;display:grid;grid-template-columns:220px minmax(0,1fr);gap:10px}
@@ -96,7 +95,7 @@ dialog header{padding:18px 24px;display:flex;justify-content:space-between;gap:1
 <h1>รายการอุปกรณ์</h1>
 <div class="filt"><label class="f">ค้นหา<input id="q" type="search" placeholder="รหัสอุปกรณ์ กฟฟ. เลขหนังสือ หรือสาเหตุ"></label>
 <label class="f">จุดรวมงาน<select id="fh"></select></label><label class="f">สัปดาห์<select id="fw"></select></label>
-<label class="f">สถานะ<select id="fs"><option value="">ทั้งหมด</option><option value="wait">ยังไม่ตอบกลับ</option><option value="done">ตอบกลับแล้ว</option><option value="late">เกินกำหนด</option><option value="nocause">ยังมีเหตุการณ์ไม่พบสาเหตุ</option></select></label></div>
+<label class="f">สถานะ<select id="fs"><option value="">ทั้งหมด</option><option value="wait">ยังไม่ตอบกลับ</option><option value="done">ตอบกลับแล้ว</option><option value="nocause">ยังมีเหตุการณ์ไม่พบสาเหตุ</option></select></label></div>
 <div class="pair" style="align-items:center"><p id="cnt" role="status"></p><button id="tsv">คัดลอกตาราง</button></div>
 <table class="stack"><thead><tr><th>รหัสอุปกรณ์</th><th>จุดรวมงาน</th><th>สัปดาห์</th><th>เหตุการณ์</th><th>พบสาเหตุ</th><th>สถานะ</th><th>เลขหนังสือ</th></tr></thead><tbody id="tb"></tbody></table>
 <div id="more"></div>
@@ -135,7 +134,6 @@ function parse(raw,map){const S=x=>String(x??'').trim(),hub=new Map(map.map(x=>[
 const BAKED=JSON.parse(document.getElementById('data').textContent);let MAP=BAKED?.map||[],DATA=BAKED?parse(BAKED.raw,MAP):{},LIVE=false,picked=false;
 const last=()=>Object.keys(DATA).sort().at(-1);
 let CUR=last(),C=null,P,W,HUBS,MS,RA={},ZA={};
-const CATS=['ต้นไม้และเถาวัลย์','สัตว์','อุปกรณ์ชำรุด','สภาพอากาศ','อื่น ๆ'];
 let R={},Z={},db=null,ready=false,open=null,ask=false,busy=false;
 const F={q:'',h:'',w:'',s:'',o:''};
 const noN=()=>({hub:'',edit:'',ids:{},rn:'',rd:''});let N=noN();
@@ -147,31 +145,29 @@ const TICK='ติ๊กแล้ว ไม่มีเลข';
 const own=c=>!!c.m&&!(RA[c.k]&&RA[c.k].memo===RA[c.k].rn);
 const memo=c=>{const r=RA[c.k];return(r?.memo&&(!LIVE||r.sh!==r.memo)?r.memo:c.m)||(c.tick?TICK:'')},evs=c=>c.e;
 const stt=c=>memo(c)?'ตอบกลับแล้ว':'ยังไม่ตอบกลับ';
-const nf=c=>evs(c).filter(x=>x.f).length,late=c=>!memo(c)&&Z[c.w]?.due&&Z[c.w].due<now();
+const nf=c=>evs(c).filter(x=>x.f).length;
 const byTime=a=>a.sort((x,y)=>x.s-y.s||x.t.localeCompare(y.t));
 const dots=c=>`<span class="dots" aria-hidden="true">${byTime(evs(c)).map(x=>`<i class="${x.f?'y':''}"></i>`).join('')}</span>`;
-const st=c=>memo(c)?'<span class="tag on">ตอบกลับแล้ว</span>':late(c)?'<span class="tag late">เกินกำหนด</span>':'<span class="tag">ยังไม่ตอบกลับ</span>';
+const st=c=>memo(c)?'<span class="tag on">ตอบกลับแล้ว</span>':'<span class="tag no">ยังไม่ตอบกลับ</span>';
 let tt;const toast=s=>{$('toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4500)};
 const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s);toast(m)}catch{toast('คัดลอกไม่สำเร็จ เบราว์เซอร์ไม่อนุญาต')}};
 
 // ---------- ภาพรวม ----------
-const bars=()=>{const E=C.flatMap(evs),cat=CATS.map(g=>[g,E.filter(x=>x.g==g).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mx=cat[0]?.[1]||1,y=E.filter(x=>x.f).length;
- const ids=[...new Set(C.map(c=>c.id))].map(id=>[id,C.filter(c=>c.id==id)]).filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length||sum(b[1])-sum(a[1]));
- return`<div class="two"><div><h2>สาเหตุที่พบ</h2><div class="bars">${cat.map(([g,n])=>`<div><span>${g}</span><b>${n}</b><i style="width:${n/mx*100}%"></i></div>`).join('')}</div><p class="s mute">พบสาเหตุ ${y} จาก ${E.length} เหตุการณ์ จัดกลุ่มจากข้อความในรายงาน</p></div>
- <div><h2>ทำงานสูงซ้ำมากกว่า 1 สัปดาห์</h2><div>${ids.map(([id,a])=>`<button class="rep" data-find="${id}"><span><b>${id}</b><br><span class="s mute">${a[0].h}</span></span><span class="wk">${W.map((w,i)=>{const c=a.find(c=>c.w==i);return`<i class="${c?'y':''}" title="${w}">${c?c.e.length:'–'}</i>`}).join('')}</span></button>`).join('')}</div><p class="s mute">ช่องเรียงตามสัปดาห์ที่ 1–${W.length} ตัวเลขคือจำนวนครั้งที่ทำงาน</p></div></div>`};
+const repeats=()=>{const ids=[...new Set(C.map(c=>c.id))].map(id=>[id,C.filter(c=>c.id==id)]).filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length||sum(b[1])-sum(a[1]));
+ return`${ids.length?`<h2 style="padding-block:28px 12px">ทำงานสูงซ้ำมากกว่า 1 สัปดาห์</h2><div>${ids.map(([id,a])=>`<button class="rep" data-find="${id}"><span><b>${id}</b><br><span class="s mute">${a[0].h}</span></span><span class="wk">${W.map((w,i)=>{const c=a.find(c=>c.w==i);return`<i class="${c?'y':''}" title="${w}">${c?c.e.length:'–'}</i>`}).join('')}</span></button>`).join('')}</div><p class="s mute" style="padding-top:8px">ช่องเรียงตามสัปดาห์ที่ 1–${W.length} ตัวเลขคือจำนวนครั้งที่ทำงาน</p>`:''}`};
 function overview(){const A=C.filter(c=>!F.o||c.h==F.o),done=A.filter(memo).length,wait=A.length-done,cnt=h=>A.filter(c=>c.h==h&&!memo(c)).length;
  const hubs=HUBS.filter(h=>!F.o||h==F.o).sort((a,b)=>cnt(b)-cnt(a)||a.localeCompare(b,'th'));
  $('v-overview').style.setProperty('--wk',W.length);$('v-overview').innerHTML=`<div class="top"><div><h1>${F.o?F.o+' ':''}ตอบกลับแล้ว ${done} จาก ${A.length} รายการ</h1><p class="mute">อุปกรณ์ที่ทำงานตั้งแต่ 3 ครั้งต่อสัปดาห์ เดือน${MS}</p></div>
  <div><div class="pair"><span><b>${done}</b>ตอบกลับแล้ว</span><span><b>${wait}</b>ยังไม่ตอบกลับ</span></div><div class="split" aria-hidden="true"><i style="width:${done/A.length*100}%"></i></div></div></div>
- <div class="key"><span><em class="d"></em>ตอบกลับแล้ว</span><span><em></em>ยังไม่ตอบกลับ</span></div>
+ <div class="key"><span><em class="d"></em>ตอบกลับแล้ว</span><span><em class="nr"></em>ยังไม่ตอบกลับ</span></div>
  <div><div class="row h"><span>จุดรวมงาน</span>${W.map((w,i)=>{const a=A.filter(c=>c.w==i);return`<span>สัปดาห์ที่ ${i+1}<small>${w}<br>${a.length?`ตอบแล้ว ${a.filter(memo).length}/${a.length}`:'ไม่มีรายการ'}</small></span>`}).join('')}</div>
  ${hubs.map(h=>{const a=C.filter(c=>c.h==h);return`<div class="row"><div class="hub"><b>${h}</b><span class="s mute">ตอบแล้ว ${a.filter(memo).length}/${a.length}</span></div>${W.map((w,i)=>{const b=a.filter(c=>c.w==i);return`<div class="cell">${b.length?`<small>สัปดาห์ที่ ${i+1} · ${w}</small>`:''}${b.map(c=>`<button class="chip ${memo(c)?'on':''}" data-open="${c.n}" aria-label="${c.id} ${w} ${stt(c)}">${c.id}<span class="n">${c.e.length} ครั้ง</span></button>`).join('')}</div>`}).join('')}</div>`}).join('')}</div>`}
 const sum=a=>a.reduce((s,c)=>s+c.e.length,0);
 
 // ---------- รายการ ----------
-const rows=()=>{const q=F.q.trim().toLowerCase();return C.filter(c=>(!F.h||c.h==F.h)&&(F.w===''||c.w==F.w)&&(!F.s||(F.s=='wait'?!memo(c):F.s=='done'?memo(c):F.s=='late'?late(c):nf(c)<c.e.length))&&(!q||[c.id,c.h,memo(c),R[c.n]?.rn,...evs(c).flatMap(x=>[x.o,x.c])].join(' ').toLowerCase().includes(q)))};
+const rows=()=>{const q=F.q.trim().toLowerCase();return C.filter(c=>(!F.h||c.h==F.h)&&(F.w===''||c.w==F.w)&&(!F.s||(F.s=='wait'?!memo(c):F.s=='done'?memo(c):nf(c)<c.e.length))&&(!q||[c.id,c.h,memo(c),R[c.n]?.rn,...evs(c).flatMap(x=>[x.o,x.c])].join(' ').toLowerCase().includes(q)))};
 function devices(){const a=rows();$('cnt').textContent=`${a.length} รายการ ${sum(a)} เหตุการณ์`;
- $('tb').innerHTML=a.map(c=>`<tr>${[`<button class="txt" data-open="${c.n}">${c.id}</button>`,c.h,W[c.w],`${c.e.length} ครั้ง`,`${dots(c)} ${nf(c)}/${c.e.length}`,st(c),`<span class="s">${e(memo(c))||'–'}</span>`].map((v,i)=>`<td data-l="${['รหัส','จุดรวมงาน','สัปดาห์','เหตุการณ์','พบสาเหตุ','สถานะ','เลขหนังสือ'][i]}">${v}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="7" style="padding-left:0">ไม่พบรายการตามเงื่อนไขนี้ ลองล้างคำค้นหรือเลือกสถานะเป็นทั้งหมด</td></tr>';$('more').innerHTML=bars()}
+ $('tb').innerHTML=a.map(c=>`<tr>${[`<button class="txt" data-open="${c.n}">${c.id}</button>`,c.h,W[c.w],`${c.e.length} ครั้ง`,`${dots(c)} ${nf(c)}/${c.e.length}`,st(c),`<span class="s">${e(memo(c))||'–'}</span>`].map((v,i)=>`<td data-l="${['รหัส','จุดรวมงาน','สัปดาห์','เหตุการณ์','พบสาเหตุ','สถานะ','เลขหนังสือ'][i]}">${v}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="7" style="padding-left:0">ไม่พบรายการตามเงื่อนไขนี้ ลองล้างคำค้นหรือเลือกสถานะเป็นทั้งหมด</td></tr>';$('more').innerHTML=repeats()}
 const tsv=()=>[['ลำดับ','รหัสอุปกรณ์','จุดรวมงาน','สัปดาห์','เหตุการณ์','พบสาเหตุ','ไม่พบสาเหตุ','สถานะ','เลขหนังสือ','เลขรับ'],...rows().map(c=>{const r=R[c.n]||{};return[c.n,c.id,c.h,W[c.w],c.e.length,nf(c),c.e.length-nf(c),stt(c),memo(c),r.rn]})].map(r=>r.map(v=>String(v??'').replace(/\s+/g,' ').replace(/^[=+@-]/,"'$&")).join('\t')).join('\n');
 
 // ---------- ทะเบียนหนังสือ ----------
@@ -182,8 +178,8 @@ function lettersV(){const L=letters(),w=HUBS.map(h=>[h,C.filter(c=>c.h==h&&!memo
  ${numForm()}${unsent().length?`<div class="rep" style="grid-template-columns:minmax(0,1fr) auto"><span><b>ยังไม่ได้ส่งลงชีต ${unsent().length} รายการ</b><br><span class="s mute">${unsent().map(c=>c.id+' เลข '+e(memo(c))).join(', ')}</span></span><button id="snd">ส่งเลขลงชีต</button></div>`:''}<h2 style="padding-top:20px">หนังสือตอบกลับ ${L.length} ฉบับ</h2>
  ${L.map(([k,a],i)=>{const r=a.map(c=>R[c.n]).find(Boolean)||{},n=a.reduce((s,c)=>s+nf(c),0);return`<article class="let"><header><div><b>${own(a[0])||k==TICK?'':'เลขรับ '}${e(k)}</b>${[...new Set(a.map(c=>c.h))].join(', ')} · ${r.rn?`${own(a[0])?`เลขรับ ${e(r.rn)} `:''}${r.rd?'รับเมื่อ '+th(r.rd):'ยังไม่ได้ลงวันที่รับ'}`:'ยังไม่ได้ลงเลขรับ'}</div><span>พบสาเหตุ ${n} จาก ${sum(a)} เหตุการณ์</span></header><div><ul>${a.map(c=>`<li><button class="txt" style="padding:0;justify-content:start;font-weight:600" data-open="${c.n}">${c.id}</button><span>${dots(c)} <span class="s mute">${W[c.w]} พบสาเหตุ ${nf(c)}/${c.e.length}</span></span></li>`).join('')}</ul><div class="act"><button data-copyl="${i}">คัดลอกสรุป</button><button class="txt" data-editl="${i}">${r.rn?'แก้ไขเลขรับ':'ลงเลขรับ'}</button></div></div></article>`}).join('')}
  <h2 style="padding-top:20px">จุดรวมงานที่ยังไม่ตอบกลับครบ</h2><div>${w.map(([h,a])=>`<div class="rep" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${h}</b> ค้าง ${a.length} รายการ<br><span class="s mute">${a.map(c=>c.id).join(', ')}</span></span><button data-remind="${h}">คัดลอกข้อความติดตาม</button></div>`).join('')||'<p>ตอบกลับครบทุกจุดรวมงานแล้ว</p>'}</div>
- <h2 style="padding-top:20px">หนังสือเวียนแจ้งหน้างาน</h2><p class="mute">ใส่กำหนดตอบเพื่อให้ระบบทำเครื่องหมายรายการที่เกินกำหนด</p>
- <div>${W.map((x,i)=>`<form class="circ" data-circ="${i}"><b>${x}<br><span class="s mute" style="font-weight:400">${C.filter(c=>c.w==i).length} รายการ</span></b><label class="f">เลขที่หนังสือเวียน<input id="cn${i}" value="${e(Z[i]?.no)}"></label><label class="f">วันที่ส่ง<input id="cs${i}" type="date" value="${e(Z[i]?.sent)}"></label><label class="f">กำหนดตอบ<input id="cd${i}" type="date" value="${e(Z[i]?.due)}"></label><button>บันทึก</button></form>`).join('')}</div>`}
+ <h2 style="padding-top:20px">หนังสือเวียนแจ้งหน้างาน</h2>
+ <div>${W.map((x,i)=>`<form class="circ" data-circ="${i}"><b>${x}<br><span class="s mute" style="font-weight:400">${C.filter(c=>c.w==i).length} รายการ</span></b><label class="f">เลขที่หนังสือเวียน<input id="cn${i}" value="${e(Z[i]?.no)}"></label><label class="f">วันที่ส่ง<input id="cs${i}" type="date" value="${e(Z[i]?.sent)}"></label><button class="pri">บันทึก</button></form>`).join('')}</div>`}
 
 function info(x){return`<span><b style="font-weight:600">${x.d} ${MON[x.M]} ${x.t} น.</b> <span class="mute s">${[x.k,x.w,x.p&&'เฟส '+x.p,x.i&&x.i+' A',x.km&&x.km+' กม.',x.o].filter(Boolean).join(' · ')}</span></span>`}
 
@@ -247,14 +243,12 @@ function yearV(){const op=$('v-year').querySelector('details')?.open;const y=CUR
  const heat=(key,name,reply,total)=>{const K=uniq(E.map(x=>x[key])).map(k=>[k,E.filter(x=>x[key]==k)]).sort((a,b)=>b[1].length-a[1].length||String(a[0]).localeCompare(b[0],'th'));
   const row=(k,a,s)=>{const l=a.filter(x=>x.one);return`<tr class="${s?'sum':''}"><td>${e(k)}</td>${MON.map((_,i)=>{const n=cnt(a,x=>x.m==i);return`<td class="${has[i]?'':'z'}"><span class="q ${s||!n?'':n>=20?'h3':n>=10?'h2':'h1'}">${n||'–'}</span></td>`}).join('')}<td><b>${a.length}</b></td><td>${cnt(a,x=>x.f)}</td>${reply?`<td>${cnt(l,x=>x.rep)}/${l.length}</td>`:''}</tr>`};
   return`<div class="scroll"><table class="heat"><thead><tr><th>${name}</th>${MON.map((x,i)=>`<th class="${has[i]?'':'z'}">${x}</th>`).join('')}<th>รวม</th><th>พบสาเหตุ</th>${reply?'<th>ตอบกลับ</th>':''}</tr></thead><tbody>${K.map(([k,a])=>row(k,a)).join('')}${row('รวมทั้งหมด',E,1)}</tbody></table></div>`};
- const cat=uniq(E.map(x=>x.g).filter(Boolean)).map(g=>[g,cnt(E,x=>x.g==g)]).sort((a,b)=>b[1]-a[1]);
  const rep=uniq(L.map(x=>x.id)).map(id=>[id,L.filter(x=>x.id==id),cnt(E,x=>x.id==id)]).filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length||b[2]-a[2]);
  $('v-year').innerHTML=`<div><h1>ปี ${y} ตอบกลับแล้ว ${done} จาก ${L.length} รายการ</h1><p class="mute">อุปกรณ์ที่ทำงานตั้งแต่ 3 ครั้งต่อสัปดาห์ มีข้อมูล ${act} เดือน</p></div>
  <div class="fig"><div><small>รายการอุปกรณ์</small><b>${L.length}</b><small>${uniq(L.map(x=>x.id)).length} รหัสไม่ซ้ำ</small></div><div><small>เหตุการณ์</small><b>${E.length}</b><small>T/L ${cnt(E,x=>x.k=='T/L')} · T/R ${cnt(E,x=>x.k=='T/R')}</small></div><div><small>พบสาเหตุ</small><b>${pct(found,E.length)}</b><small>${found} จาก ${E.length} เหตุการณ์</small></div><div class="hi"><small>ตอบกลับแล้ว</small><b>${pct(done,L.length)}</b><small>ยังค้าง ${L.length-done} รายการ</small></div></div>
  <div class="two"><div><h2>เหตุการณ์รายเดือน</h2>${chart(E,x=>x.f,'c1','c2','พบสาเหตุ','ไม่พบสาเหตุ','เหตุการณ์')}</div><div><h2>การตอบกลับรายเดือน</h2>${chart(L,x=>x.rep,'c3','c4','ตอบกลับแล้ว','ยังไม่ตอบกลับ','รายการ')}</div></div>
  <h2 style="padding-top:28px">แต่ละจุดรวมงานทำงานกี่ครั้งในแต่ละเดือน</h2><div class="key"><span><em class="h1"></em>1–9 ครั้ง</span><span><em class="h2"></em>10–19 ครั้ง</span><span><em class="h3"></em>20 ครั้งขึ้นไป</span></div>${heat('h','จุดรวมงาน',true)}
- <div class="two"><div><h2>สาเหตุที่พบ</h2><div class="bars">${cat.map(([g,n])=>`<div><span>${e(g)}</span><b>${n}</b><i style="width:${n/cat[0][1]*100}%"></i></div>`).join('')||'<p>ยังไม่มีเหตุการณ์ที่พบสาเหตุ</p>'}</div></div>
- <div><h2>ทำงานสูงซ้ำมากกว่า 1 สัปดาห์</h2><div>${rep.slice(0,10).map(([id,a,n])=>`<div class="rep"><span><b>${e(id)}</b><br><span class="s mute">${e(a[0].h)}</span></span><span style="text-align:end"><b>${a.length} สัปดาห์</b><br><span class="s mute">${n} ครั้ง</span></span></div>`).join('')||'<p>ยังไม่มีอุปกรณ์ที่ทำงานสูงซ้ำ</p>'}</div>${rep.length>10?`<p class="s mute">แสดง 10 จาก ${rep.length} รหัส ดูทั้งหมดได้ในชีต Sum ${y}</p>`:''}</div></div>
+ <h2 style="padding-top:28px">ทำงานสูงซ้ำมากกว่า 1 สัปดาห์</h2><div>${rep.slice(0,10).map(([id,a,n])=>`<div class="rep"><span><b>${e(id)}</b><br><span class="s mute">${e(a[0].h)}</span></span><span style="text-align:end"><b>${a.length} สัปดาห์</b><br><span class="s mute">${n} ครั้ง</span></span></div>`).join('')||'<p>ยังไม่มีอุปกรณ์ที่ทำงานสูงซ้ำ</p>'}</div>${rep.length>10?`<p class="s mute">แสดง 10 จาก ${rep.length} รหัส ดูทั้งหมดได้ในชีต Sum ${y}</p>`:''}
  <details><summary>แยกตาม กฟฟ. ที่รับผิดชอบ</summary>${heat('o','กฟฟ.',false)}</details>`;if(op)$('v-year').querySelector('details').open=true}
 
 // ---------- การทำงาน ----------
@@ -288,7 +282,7 @@ document.addEventListener('input',ev=>{const t=ev.target,s=t.dataset;
  if(s.nid)N.ids[s.nid]=t.checked});
 document.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target;if(f.id=='nf')return saveNum();
  const i=f.dataset.circ;if(i==null)return;if(!db||!ready)return toast('ยังเชื่อมต่อฐานข้อมูลไม่ได้');if(!await unlock())return;const b=f.querySelector('button');b.disabled=true;
- try{await db.doc('circulars/'+P+'w'+i).set({w:+i,no:$('cn'+i).value.trim(),sent:$('cs'+i).value,due:$('cd'+i).value});toast('บันทึกหนังสือเวียนแล้ว')}catch{toast('บันทึกไม่สำเร็จ ตรวจสอบสิทธิ์แล้วลองอีกครั้ง')}b.disabled=false});
+ try{await db.doc('circulars/'+P+'w'+i).set({w:+i,no:$('cn'+i).value.trim(),sent:$('cs'+i).value});toast('บันทึกหนังสือเวียนแล้ว')}catch{toast('บันทึกไม่สำเร็จ ตรวจสอบสิทธิ์แล้วลองอีกครั้ง')}b.disabled=false});
 $('dlg').addEventListener('click',ev=>{if(ev.target==$('dlg'))$('dlg').close()});
 const sync=()=>{$('q').value=F.q;$('fh').value=F.h;$('oh').value=F.o;$('fw').value=F.w;$('fs').value=F.s};
 // สลับเดือน: ข้อมูล เลขหนังสือ และตัวเลือกทั้งหมดผูกกับเดือนที่เลือก
