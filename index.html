@@ -431,6 +431,9 @@ details[open]>summary{margin-bottom:12px}details[open]>summary::before{rotate:45
 @media(max-width:980px){.row.h>span:not(:first-child){padding:9px 9px;font-size:16px}.row.h>span:not(:first-child) small{font-size:12px}}
 @media(max-width:720px){.wkbox h2{font-size:20px}.wkbox header span{font-size:14px}}
 @media(max-width:480px){.hchart-row{grid-template-columns:96px minmax(0,1fr) 26px;gap:10px}.hchart-label b{font-size:16px}.hchart-label small,.hchart-counts{font-size:12px}.hchart-track{height:20px}.hchart-total{font-size:17px}}
+/* ตัวเลขอยู่ในแท่งกราฟ */
+.hchart-track{height:32px}.hchart-segment{display:grid;place-items:center;min-width:32px!important;color:#1c2236;font-size:15px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.hchart-segment[style*="#16835c"]{color:#fff}
+@media(max-width:480px){.hchart-track{height:28px}.hchart-segment{min-width:28px!important;font-size:14px}}
 </style></head><body>
 <header><div class="w"><b>ติดตามอุปกรณ์ทำงานสูง</b><nav aria-label="เมนูหลัก"><a href="#overview">ภาพรวมรายเดือน</a><a href="#year">สรุปทั้งปี</a><a href="#letters">ทะเบียนหนังสือ</a></nav></div></header>
 <main class="w">
@@ -500,7 +503,7 @@ function overview(){const A=C.filter(c=>!F.o||c.h==F.o),done=A.filter(memo).leng
   const summary=series.map((s,i)=>({ ...s,total:rows.reduce((n,r)=>n+r.values[i],0) }));
   return `<article class="monthly-chart"><div class="monthly-chart-head"><div><h2>${title}</h2><p>${description}</p></div><span class="monthly-chart-total">รวม ${grand.toLocaleString('th-TH')} ${unit}</span></div>
    <div class="monthly-chart-summary">${summary.map(s=>`<span><i style="background:${s.color}"></i>${s.name} ${s.total.toLocaleString('th-TH')}</span>`).join('')}</div>
-   ${rows.length?`<div class="hchart">${rows.map((r,i)=>{const total=totals[i];return `<div class="hchart-row"><div class="hchart-label"><b>สัปดาห์ที่ ${i+1}</b><small>${e(r.period)}</small></div><div class="hchart-main"><div class="hchart-track" role="img" aria-label="สัปดาห์ ${i+1} รวม ${total} ${unit}: ${series.map((s,j)=>s.name+' '+r.values[j]).join(', ')}" title="${series.map((s,j)=>s.name+' '+r.values[j]).join(' · ')}"><span class="hchart-segment" style="width:${r.values[0]/scale*100}%;background:${series[0].color}"></span><span class="hchart-segment" style="width:${r.values[1]/scale*100}%;background:${series[1].color}"></span></div><div class="hchart-counts">${series.map((s,j)=>`<span>${s.name} ${r.values[j].toLocaleString('th-TH')}</span>`).join('')}</div></div><b class="hchart-total">${total.toLocaleString('th-TH')}</b></div>`}).join('')}</div>`:`<div class="monthly-chart-empty">ไม่มีข้อมูลในช่วงนี้</div>`}
+   ${rows.length?`<div class="hchart">${rows.map((r,i)=>{const total=totals[i];return `<div class="hchart-row"><div class="hchart-label"><b>สัปดาห์ที่ ${i+1}</b><small>${e(r.period)}</small></div><div class="hchart-main"><div class="hchart-track" role="img" aria-label="สัปดาห์ ${i+1} รวม ${total} ${unit}: ${series.map((s,j)=>s.name+' '+r.values[j]).join(', ')}" title="${series.map((s,j)=>s.name+' '+r.values[j]).join(' · ')}"><span class="hchart-segment" style="width:${r.values[0]/scale*100}%;background:${series[0].color}">${r.values[0].toLocaleString('th-TH')}</span><span class="hchart-segment" style="width:${r.values[1]/scale*100}%;background:${series[1].color}">${r.values[1].toLocaleString('th-TH')}</span></div></div><b class="hchart-total">${total.toLocaleString('th-TH')}</b></div>`}).join('')}</div>`:`<div class="monthly-chart-empty">ไม่มีข้อมูลในช่วงนี้</div>`}
   </article>`;
  };
  const eventRows=W.map((period,i)=>{const events=A.filter(c=>c.w==i).flatMap(c=>c.e);return{period,values:[events.filter(x=>x.f).length,events.filter(x=>!x.f).length]}});
