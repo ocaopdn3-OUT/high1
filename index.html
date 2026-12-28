@@ -34,12 +34,12 @@ label.f{display:grid;gap:4px;align-content:start;font-weight:500;font-size:15px}
 /* จุดเหตุการณ์ */
 .dots{display:inline-flex;flex-wrap:wrap;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ring);flex:none}.dots i.y{background:var(--gold);border-color:var(--goldline)}
 .on .dots i{border-color:#cfe8d8}.on .dots i.y{border-color:var(--gold)}
-.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
-.split{display:flex;height:22px;border-radius:4px;overflow:hidden;border:1px solid var(--ring);margin-block:8px}.split{background:var(--no)}.split i{background:var(--yes)}
-.pair{display:flex;justify-content:space-between;gap:16px}.pair b{font-size:26px;line-height:1.3;display:block}.pair span:last-child{text-align:end}
+.sumr{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.sumr dl{grid-template-columns:repeat(3,1fr);gap:0}.sumr dl div{padding:18px 24px}.sumr dl div+div{border-inline-start:1px solid var(--line)}.sumr dt{display:flex;align-items:center;gap:8px}.sumr dt i{width:14px;height:14px;border-radius:4px;border:1px solid var(--ring);background:var(--no);flex:none}.sumr dt i.d{background:var(--yes);border-color:var(--yes)}.sumr dd{font-size:36px;line-height:1.3;font-weight:600}.sumr dd small{font-size:15px;font-weight:400;color:var(--mute)}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 24px;border-top:1px solid var(--line);background:var(--panel)}.prog>i{height:12px;border-radius:6px;background:var(--no);border:1px solid var(--ring);overflow:hidden}.prog>i b{display:block;height:100%;background:var(--yes)}
+.tools{display:flex;flex-wrap:wrap;gap:16px 24px;justify-content:space-between;align-items:end;margin-bottom:28px}
 .key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;align-items:center}.key span{display:inline-flex;gap:8px;align-items:center}.key em{width:30px;height:18px;border-radius:4px;border:1px solid var(--ring)}.key em.d{background:var(--yes);border-color:var(--yes)}.key em.nr{background:var(--no)}
 
-.mon{display:flex;gap:12px;margin-bottom:24px}.mon label:first-child{width:240px}label.f[hidden]{display:none!important}.mon label:nth-child(2){width:120px}.mon label:last-child{width:240px}@media(max-width:620px){.mon{flex-wrap:wrap}.mon label:first-child{flex:1;width:auto}.mon label:last-child{width:100%}}.chip .n{font-weight:400;opacity:.8}
+.mon{display:flex;gap:12px}.mon label:first-child{width:240px}label.f[hidden]{display:none!important}.mon label:nth-child(2){width:120px}.mon label:last-child{width:240px}@media(max-width:620px){.mon{flex-wrap:wrap;width:100%}.mon label:first-child{flex:1;width:auto}.mon label:last-child{width:100%}}.chip .n{font-weight:400;opacity:.8}
 /* ผังจุดรวมงาน x สัปดาห์ */
 .row{display:grid;grid-template-columns:170px repeat(var(--wk,4),minmax(0,1fr));gap:10px;padding-block:10px;border-top:1px solid var(--line)}.row.h{border:0;font-weight:600;padding-bottom:4px}.row.h small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .hub b{font-weight:600;display:block}.cell{display:grid;gap:6px;align-content:start}.cell>small{display:none}
@@ -57,10 +57,7 @@ label.f{display:grid;gap:4px;align-content:start;font-weight:500;font-size:15px}
 .live{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}summary{cursor:pointer;min-height:44px;font-size:20px;font-weight:600;align-content:center}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;padding-top:28px;align-items:start}.two>div{display:grid;gap:14px}
 .rep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:8px 0;border:0;border-top:1px solid var(--line);border-radius:0;width:100%;text-align:start}
-.wk{display:flex;gap:4px}.wk i{font-style:normal;width:34px;height:30px;display:grid;place-items:center;border-radius:4px;font-size:14px;color:var(--mute);background:var(--panel)}.wk i.y{background:var(--done);color:#fff;font-weight:600}
-.filt{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:12px}
 table{border-collapse:collapse;width:100%}th{text-align:start;font-weight:500;font-size:14px;color:var(--mute);padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}
-td .txt{white-space:nowrap;font-weight:600;padding-inline:0;justify-content:start}
 .tag{display:inline-block;padding:2px 10px;border-radius:4px;font-size:14px;border:1px solid var(--ring);white-space:nowrap}.tag.no{background:var(--no);color:var(--noink)}.tag.on{background:var(--yes);border-color:var(--yes);color:#fff}
 .let{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.let>header{padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}.let>header b{font-size:20px;display:block;overflow-wrap:anywhere}.let>div{padding:8px 20px 14px}
 .let li,.ev{border-top:1px solid var(--line)}ul{list-style:none;margin:0;padding:0}.let li:first-child{border:0}.let li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding-block:4px}
@@ -80,29 +77,368 @@ dialog header{padding:18px 24px;display:flex;justify-content:space-between;gap:1
 /* โทรศัพท์: กรอบใหญ่ต่อสัปดาห์ ข้างในแยกตามจุดรวมงาน */
 .ph{display:none}.wkbox{gap:0;border:1px solid var(--ring);border-radius:var(--r);overflow:hidden}.wkbox header{background:var(--bar);color:#fff;display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;padding:12px 14px}.wkbox h2{font-size:20px}.wkbox header span{grid-row:2;font-size:14px}.wkbox header b{grid-row:1/3;grid-column:2;font-weight:600;font-size:15px}
 .hb{display:grid;gap:6px;padding:14px}.hb+.hb{border-top:1px solid var(--line)}.hb .hub{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hb h3{font-size:16px}
-@media(max-width:860px){td .dots{display:none}.top,.two{grid-template-columns:1fr}.row{grid-template-columns:120px repeat(var(--wk,4),minmax(0,1fr));gap:8px}.chip{padding-inline:8px;font-size:13px}.filt{grid-template-columns:repeat(3,1fr)}.filt label:first-child{grid-column:1/-1}.circ{grid-template-columns:1fr 1fr}.circ>:first-child{grid-column:1/-1}}
-@media(max-width:620px){.fig{grid-template-columns:1fr 1fr}.fig div{padding:12px 14px}.fig b{font-size:28px}.heat .z{display:none}.cols{gap:3px}.cols button{height:200px}.mlab{gap:3px;font-size:11px}nav{margin-inline:-8px;width:calc(100% + 16px)}nav a{padding-inline:6px;font-size:14px;flex:auto;text-align:center}main{padding-top:24px}
+@media(max-width:860px){.two{grid-template-columns:1fr}.row{grid-template-columns:120px repeat(var(--wk,4),minmax(0,1fr));gap:8px}.chip{padding-inline:8px;font-size:13px}.circ{grid-template-columns:1fr 1fr}.circ>:first-child{grid-column:1/-1}}
+@media(max-width:620px){.sumr dl{grid-template-columns:repeat(3,auto)}.sumr dl div{padding:12px}.sumr dt{font-size:13px;gap:5px;white-space:nowrap}.sumr dd{font-size:28px}.sumr dd small{display:none}.prog{padding:12px}.tools{gap:14px}.fig{grid-template-columns:1fr 1fr}.fig div{padding:12px 14px}.fig b{font-size:28px}.heat .z{display:none}.cols{gap:3px}.cols button{height:200px}.mlab{gap:3px;font-size:11px}nav{margin-inline:-8px;width:calc(100% + 16px)}nav a{padding-inline:6px;font-size:14px;flex:auto;text-align:center}main{padding-top:24px}
 .dk{display:none}.ph{display:grid;gap:20px}.chip{font-size:15px;min-height:44px}
-.g,.filt,dl{grid-template-columns:1fr}.ev,.ev .full,.let li{grid-template-columns:1fr}.seg button{flex:1}
-.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0 2px 8em;position:relative}.stack td::before{content:attr(data-l);position:absolute;left:0;color:var(--mute);font-size:14px}.stack td .txt{min-height:32px}}
+.g,dl{grid-template-columns:1fr}.ev,.ev .full,.let li{grid-template-columns:1fr}.seg button{flex:1}}
+
+
+/* =========================================================
+   PRESENTATION REFRESH — layout / visual layer only
+   Data handling, navigation, Google Sheets and save actions
+   are intentionally left unchanged.
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --bg:#f3f5fa;
+  --panel:#ffffff;
+  --ink:#1c2436;
+  --mute:#778197;
+  --line:#e4e8f0;
+  --bar:#191a32;
+  --done:#62428e;
+  --yes:#16835c;
+  --no:#ffffff;
+  --noink:#263247;
+  --link:#6848a0;
+  --gold:#e7b548;
+  --goldline:#b98724;
+  --ring:#cbd3e0;
+  --red:#c6424d;
+  --field:#ffffff;
+  --r:14px;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#111522;--panel:#1a2131;--ink:#edf1f8;--mute:#a1abc0;
+  --line:#303a4d;--bar:#101426;--done:#9270c3;--yes:#25a879;
+  --no:#202a3b;--noink:#edf1f8;--link:#b89be8;--gold:#e7b548;
+  --goldline:#e7b548;--ring:#46536a;--red:#ff858b;--field:#172033;
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(104,72,160,.055),transparent 34%),var(--bg);color:var(--ink);font-size:15px;line-height:1.65}
+.w{max-width:1440px;padding-inline:clamp(16px,3.2vw,44px)}
+header{background:linear-gradient(112deg,#17192f 0%,#272043 58%,#3b2858 100%);box-shadow:0 8px 28px rgba(19,21,42,.16)}
+header .w{min-height:78px;padding-block:12px;gap:12px 28px}
+header .w>b{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:.1px}
+header .w>b::before{content:"OPS";display:grid;place-items:center;width:42px;height:38px;border-radius:11px;background:linear-gradient(145deg,#f0c86e,#d99d32);color:#211b32;font-size:12px;letter-spacing:1px;font-weight:800;box-shadow:inset 0 1px rgba(255,255,255,.55),0 5px 14px #090b1a55}
+nav{gap:7px}
+nav a{display:flex;align-items:center;min-height:42px;padding:8px 15px;border:1px solid transparent;border-radius:10px;font-size:14px;color:#e8e8f1;transition:background .18s ease,border-color .18s ease}
+nav a:hover{background:#ffffff12;border-color:#ffffff20}
+nav a[aria-current]{background:#ffffff17;border:1px solid #ffffff24;border-bottom:1px solid #ffffff24;color:#fff;font-weight:700;position:relative}
+nav a[aria-current]::after{content:"";position:absolute;left:14px;right:14px;bottom:-7px;height:3px;border-radius:4px;background:var(--gold)}
+main{padding-block:30px 76px}
+section{gap:22px}
+h1{font-size:clamp(25px,2.7vw,34px);font-weight:700;letter-spacing:-.45px;color:var(--ink)}
+h2{font-size:19px;font-weight:700;letter-spacing:-.15px}
+h3{font-size:16px;font-weight:700}
+.mute{color:var(--mute)}
+.s{font-size:13px}
+button,.btn{border-radius:10px;border-color:var(--line);background:var(--panel);box-shadow:0 1px 2px rgba(20,30,55,.035);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease}
+button:hover{border-color:#a99ac9;box-shadow:0 5px 14px rgba(48,35,79,.08)}
+button:active{transform:translateY(1px)}
+.pri{background:linear-gradient(135deg,#eac15e,#dba73d);border-color:#d8a33b;color:#2c2534;box-shadow:0 4px 12px rgba(184,135,36,.18)}
+.pri:hover{background:linear-gradient(135deg,#f0cc75,#e3b148);border-color:#c99532}
+.txt{box-shadow:none}
+input,select,textarea{border-color:var(--line);border-radius:10px;background:var(--field);box-shadow:inset 0 1px 2px rgba(20,30,55,.025)}
+input:focus,select:focus,textarea:focus{border-color:#9277bd;box-shadow:0 0 0 3px rgba(104,72,160,.11);outline:0}
+label.f{font-size:13px;font-weight:700;color:var(--mute);gap:6px}
+label.f>*{font-size:15px;color:var(--ink)}
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:13px 16px;box-shadow:0 3px 12px rgba(20,30,55,.035)}
+.tools{align-items:center;gap:14px 20px;margin-bottom:24px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px rgba(24,31,53,.045)}
+.mon{gap:12px;align-items:end;flex:1}
+.mon label:first-child{width:210px}.mon label:nth-child(2){width:120px}.mon label:last-child{width:230px}
+.live{justify-content:flex-end;gap:8px 12px}
+#lmsg{font-size:12px}
+#lrl{min-height:38px;padding:6px 13px;font-size:13px}
+#v-overview>div:first-child,#v-year>div:first-child{display:grid;gap:5px;margin-bottom:2px}
+#v-overview>div:first-child p,#v-year>div:first-child p{font-size:14px}
+.sumr{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 22px rgba(24,31,53,.045)}
+.sumr dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sumr dl div{padding:20px 24px}
+.sumr dt{font-size:13px;color:var(--mute);font-weight:600;letter-spacing:.1px}
+.sumr dt i{width:10px;height:10px;border-radius:3px}
+.sumr dd{font-size:34px;font-weight:750;letter-spacing:-.8px;margin-top:3px}
+.sumr dd small{font-size:13px;color:var(--mute);font-weight:500;letter-spacing:0}
+.prog{grid-template-columns:minmax(100px,1fr) auto;gap:14px;padding:14px 22px;background:#f8f9fc;border-top:1px solid var(--line)}
+:root[data-theme=dark] .prog{background:#171e2d}
+.prog>i{height:9px;border:0;background:#e6eaf1;border-radius:20px}
+:root[data-theme=dark] .prog>i{background:#303b4f}
+.prog>i b{border-radius:20px;background:linear-gradient(90deg,#17835c,#53bd8d)}
+.prog span{font-size:13px;color:var(--mute)}
+.prog span b{color:var(--yes);font-size:14px}
+/* Monthly overview matrix */
+.dk{padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 22px rgba(24,31,53,.04);overflow-x:auto}
+.row{grid-template-columns:180px repeat(var(--wk,4),minmax(0,1fr));gap:12px;padding-block:13px;border-top:1px solid var(--line)}
+.row.h{position:sticky;top:0;background:var(--panel);z-index:2;padding:4px 0 12px;border-bottom:1px solid var(--line);color:var(--mute);font-size:12px}
+.row.h>span{line-height:1.45}
+.row.h small{font-size:11px}
+.hub b{font-size:14px;color:var(--ink)}
+.cell{gap:7px}
+.chip{min-height:43px;padding:7px 10px;border:1px solid #e2e7ef;border-radius:9px;background:#fff;color:#293449;font-size:12px;box-shadow:0 2px 5px rgba(25,35,58,.035)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:#c3cad6;flex:none;margin-right:1px}
+.chip .n{margin-left:auto;color:#68748a;font-size:11px;white-space:nowrap}
+.chip.on{background:#edf8f2;border-color:#b9e3ce;color:#176343}
+.chip.on::before{background:#1b9b68;box-shadow:0 0 0 3px #d6f0e2}
+.chip.on .n{color:#39765d}
+/* Annual summary cards */
+.fig{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;overflow:visible;border-radius:0}
+.fig div{position:relative;min-height:128px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px rgba(24,31,53,.045);overflow:hidden}
+.fig div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#8c76b5}
+.fig div:nth-child(2)::before{background:#4d8cb5}.fig div:nth-child(3)::before{background:#d6a53e}.fig div:nth-child(4)::before{background:#16835c}
+.fig small{font-size:12px;color:var(--mute);font-weight:600}
+.fig b{font-size:34px;font-weight:750;letter-spacing:-.8px;margin:6px 0 3px}
+.fig .hi{background:linear-gradient(135deg,#226b51,#16835c);border-color:#16835c;color:#fff}
+.fig .hi small{color:#dff6e9}
+.fig .hi::before{background:#f0c45e}
+/* Annual chart panels + stacked columns */
+.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-top:6px}
+.two>div{gap:16px;min-width:0;padding:20px 20px 17px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 22px rgba(24,31,53,.045)}
+.two>div h2{display:flex;align-items:center;gap:9px}
+.two>div h2::before{content:"";width:4px;height:19px;border-radius:4px;background:var(--gold)}
+.key{gap:8px 18px;font-size:12px;color:var(--mute)}
+.key span{gap:7px}
+.key em{width:10px;height:10px;border:0;border-radius:3px}
+.key em.c1{background:#d9a640}.key em.c2{background:#c4ccda}.key em.c3{background:#16835c}.key em.c4{background:#e4e9f1;border:1px solid #cbd3e0}
+.cols{position:relative;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;height:210px;padding:2px 0 0;border:0;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%)}
+.cols button{z-index:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:210px;min-height:0;padding:0 2px 0;border:0;border-radius:7px 7px 0 0;background:transparent;box-shadow:none;cursor:default}
+.cols button.go{cursor:pointer}
+.cols button.go:hover{background:rgba(104,72,160,.055);box-shadow:none}
+.cols button .col-value{min-height:17px;font-size:11px;line-height:1.2;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.cols button .bar-well{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:2px;width:min(100%,34px);height:174px}
+.cols button .bar-seg{display:block;width:100%;min-height:0;margin:0;border-radius:5px 5px 2px 2px;flex:none;transition:filter .16s ease}
+.cols button .bar-seg.c1{background:linear-gradient(180deg,#edc96e,#d5a03a)}
+.cols button .bar-seg.c2{background:linear-gradient(180deg,#d5dbe5,#aeb8c9)}
+.cols button .bar-seg.c3{background:linear-gradient(180deg,#49b789,#16835c)}
+.cols button .bar-seg.c4{background:linear-gradient(180deg,#eef1f6,#cfd6e2);border:0}
+.cols button.go:hover .bar-seg{filter:brightness(.96)}
+.chart-empty{height:210px}
+.cols button[data-tip]:is(:hover,:focus-visible)::after{bottom:calc(100% - 28px);left:50%;translate:-50%;background:#20253b;color:#fff;border:1px solid #ffffff20;border-radius:9px;padding:9px 12px;box-shadow:0 8px 22px #10152633;font-size:11px;line-height:1.5}
+.cols button:nth-child(n+10)[data-tip]::after{left:auto!important;right:0;translate:none!important}
+.mlab{grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;font-size:11px;color:var(--mute);padding-top:4px}
+.mlab .y{color:var(--link);font-weight:800}
+/* Heatmap */
+.scroll{border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 5px 18px rgba(24,31,53,.035)}
+.heat{min-width:840px}
+.heat th,.heat td{padding:10px 7px;font-size:12px}
+.heat th{font-weight:700;color:var(--mute);background:#f8f9fc;border-bottom:1px solid var(--line)}
+:root[data-theme=dark] .heat th{background:#20293a}
+.heat th:first-child,.heat td:first-child{padding-left:16px}
+.heat td{height:49px;border-bottom:1px solid var(--line)}
+.heat .q{height:30px;min-width:31px;border-radius:7px;font-size:11px;font-weight:700}
+.h1{background:#f7edcf;color:#8a671e!important}.h2{background:#e7c76f;color:#5f4817!important}.h3{background:#62428e;color:#fff!important}
+:root[data-theme=dark] .h1{background:#4a4027;color:#f3d98c!important}
+:root[data-theme=dark] .h2{background:#79612c;color:#fff0c2!important}
+:root[data-theme=dark] .h3{background:#73569e;color:#fff!important}
+.heat tr.sum td{background:#f7f8fb;border-top:2px solid var(--line);font-weight:800}
+:root[data-theme=dark] .heat tr.sum td{background:#20293a}
+/* Details and repeated equipment */
+summary{display:flex;align-items:center;gap:10px;margin-top:8px;padding:13px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:14px;box-shadow:0 3px 12px rgba(24,31,53,.035)}
+summary::marker{color:var(--link)}
+.rep{padding:13px 4px;border-top:1px solid var(--line);font-size:14px}
+.rep:first-child{border-top:0}
+/* Book registry / entry forms */
+.let{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px rgba(24,31,53,.04)}
+.let>header{padding:16px 20px;background:#f8f9fc;color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none}
+:root[data-theme=dark] .let>header{background:#20293a;color:var(--ink)}
+.let>header b{font-size:17px}
+.let>header>span{font-size:13px;color:var(--mute)}
+.let>div{padding:12px 20px 18px}
+.let li{grid-template-columns:150px minmax(0,1fr) auto;padding-block:9px}
+.let li:first-child{border-top:0}
+.let .act{margin-top:14px}
+.step{padding:19px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--link);border-radius:15px;box-shadow:0 5px 18px rgba(24,31,53,.04)}
+.step h2{margin-bottom:2px}
+.g{gap:14px}
+.box{border-color:var(--line);border-radius:11px;background:var(--panel)}
+.box.sel{border-color:var(--link);background:rgba(104,72,160,.045)}
+fieldset label{padding:6px 2px;border-color:var(--line);font-size:14px}
+.circ{grid-template-columns:140px minmax(180px,2fr) minmax(160px,1fr) auto;padding:14px 0;border-color:var(--line)}
+.circ>b{font-size:14px}
+.tag{border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700}
+.tag.no{background:#f5f6f9;border-color:#e2e6ee;color:#69758a}
+.tag.on{background:#e7f6ee;border-color:#b8e3cc;color:#176a49}
+:root[data-theme=dark] .tag.no{background:#273247;border-color:#46536a;color:#c1cadb}
+:root[data-theme=dark] .tag.on{background:#174a3a;border-color:#267c5c;color:#a9eed0}
+.note{line-height:1.55}
+/* Dialogs and notifications */
+dialog{border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 80px #10142645}
+dialog::backdrop{background:rgba(15,18,34,.56);backdrop-filter:blur(3px)}
+dialog header{background:linear-gradient(112deg,#191a32,#3b2858);padding:17px 22px}
+dialog h2{font-size:18px;color:#fff}
+dialog header button{border-radius:9px}
+.body{padding:22px 24px 24px;gap:18px}
+.body dl>div{padding:11px 13px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.body dt{font-weight:700;font-size:12px}
+.body dd{font-size:14px;margin-top:3px}
+.tl li{padding-block:13px;border-color:var(--line)}
+#toast{border:1px solid #ffffff20;border-radius:12px;background:#20253b;color:#fff;padding:12px 18px;box-shadow:0 12px 32px #10142633;font-size:14px}
+/* Touch/mobile layout */
+@media(max-width:980px){
+  .two{grid-template-columns:1fr}
+  .fig{gap:10px}
+  .dk{padding:14px}
+  .row{grid-template-columns:140px repeat(var(--wk,4),minmax(0,1fr));gap:8px}
+  .chip{padding-inline:7px}
+}
+@media(max-width:720px){
+  header .w{min-height:unset;padding-block:12px;gap:10px}
+  header .w>b{font-size:16px}
+  nav{width:100%;margin:0;gap:5px}
+  nav a{flex:1;justify-content:center;min-height:40px;padding:7px 8px;font-size:12px}
+  nav a[aria-current]::after{bottom:-5px;left:10px;right:10px}
+  main{padding-top:20px}
+  .tools{padding:13px;border-radius:13px}
+  .mon{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:10px}
+  .mon label:first-child,.mon label:nth-child(2),.mon label:last-child{width:auto}
+  .mon label:last-child{grid-column:1/-1}
+  .live{justify-content:space-between;width:100%}
+  .sumr dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sumr dl div{padding:13px 10px}
+  .sumr dt{font-size:11px;white-space:normal;line-height:1.35;gap:5px}
+  .sumr dd{font-size:27px}
+  .sumr dd small{display:none}
+  .prog{padding:12px 13px;gap:10px}
+  .fig{grid-template-columns:1fr 1fr;gap:9px}
+  .fig div{min-height:108px;padding:13px 14px}
+  .fig b{font-size:28px}
+  .two>div{padding:16px 13px 14px}
+  .cols{gap:2px;height:190px}
+  .cols button{height:190px}
+  .cols button .bar-well{height:150px;max-width:25px}
+  .mlab{gap:2px;font-size:10px}
+  .heat .z{display:none}
+  .dk{display:none}
+  .ph{display:grid;gap:14px}
+  .wkbox{border-color:var(--line);border-radius:13px;background:var(--panel);box-shadow:0 4px 14px rgba(24,31,53,.035)}
+  .wkbox header{background:linear-gradient(112deg,#191a32,#3b2858);padding:13px 15px}
+  .wkbox h2{font-size:17px}
+  .hb{padding:12px 14px}
+  .chip{font-size:13px;min-height:42px}
+  .g,dl{grid-template-columns:1fr}
+  .ev,.ev .full,.let li{grid-template-columns:1fr}
+  .circ{grid-template-columns:1fr 1fr}
+  .circ>:first-child{grid-column:1/-1}
+  .let>header{padding:14px}
+  .let>div{padding:10px 14px 15px}
+  .body{padding:17px}
+}
+@media(max-width:390px){
+  .sumr dt{font-size:10px}
+  .fig b{font-size:25px}
+  .fig small{font-size:11px}
+  .cols button .bar-well{max-width:20px}
+  .mlab{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+
+/* UI fit refinements: remove legacy scrollbar arrow buttons while keeping scroll usable */
+html{scrollbar-width:thin;scrollbar-color:#a99aaa transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:#b5a8b8;border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+*::-webkit-scrollbar-button{display:none!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important}
+select{appearance:none;-webkit-appearance:none;padding-right:38px!important;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select::-ms-expand{display:none}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+/* Monthly overview analytics */
+.monthly-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;width:100%;min-width:0}
+.monthly-chart{min-width:0;max-width:100%;padding:19px 20px 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 22px rgba(24,31,53,.045);overflow:hidden}
+.monthly-chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.monthly-chart-head h2{font-size:18px;line-height:1.4;font-weight:700}
+.monthly-chart-head p{margin-top:4px;color:var(--mute);font-size:12px;line-height:1.5}
+.monthly-chart-total{flex:none;padding:5px 10px;border-radius:9px;background:rgba(124,94,145,.10);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap}
+.monthly-chart-summary{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:16px}
+.monthly-chart-summary span{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:11px;line-height:1.5}
+.monthly-chart-summary i{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}
+.hchart{display:grid;gap:13px;min-width:0}
+.hchart-row{display:grid;grid-template-columns:86px minmax(0,1fr) 32px;gap:10px;align-items:center;min-width:0}
+.hchart-label{min-width:0;display:grid;gap:2px}
+.hchart-label b{font-size:12px;line-height:1.3;font-weight:700;color:var(--ink)}
+.hchart-label small{font-size:10px;line-height:1.3;color:var(--mute);overflow-wrap:anywhere}
+.hchart-main{min-width:0;display:grid;gap:5px}
+.hchart-track{display:flex;align-items:stretch;width:100%;height:17px;overflow:hidden;border-radius:6px;background:var(--line);box-shadow:inset 0 0 0 1px rgba(80,60,90,.05)}
+.hchart-segment{display:block;flex:0 0 auto;height:100%;min-width:0;transition:width .25s ease}
+.hchart-segment:first-child{border-radius:6px 0 0 6px}
+.hchart-segment:last-child{border-radius:0 6px 6px 0}
+.hchart-counts{display:flex;flex-wrap:wrap;gap:2px 10px;color:var(--mute);font-size:10px;line-height:1.35}
+.hchart-total{font-size:12px;font-weight:750;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.hchart-axis{display:grid;grid-template-columns:86px minmax(0,1fr) 32px;gap:10px;align-items:center;margin-top:-5px}
+.hchart-axis>div{display:flex;justify-content:space-between;color:var(--mute);font-size:9px;font-variant-numeric:tabular-nums}
+.hchart-axis>div span{position:relative}
+.monthly-chart-empty{padding:18px 8px;text-align:center;color:var(--mute);font-size:12px}
+@media(max-width:900px){.monthly-chart-grid{grid-template-columns:1fr}.monthly-chart{padding:17px 16px 15px}}
+@media(max-width:480px){
+ .monthly-chart-head h2{font-size:16px}
+ .hchart-row,.hchart-axis{grid-template-columns:72px minmax(0,1fr) 28px;gap:7px}
+ .hchart-label b{font-size:11px}
+ .hchart-label small{font-size:9px}
+ .hchart-counts{font-size:9px;gap:2px 7px}
+ .monthly-chart{padding:15px 12px 13px}
+}
+
+
+/* Final navigation + chart refinements */
+body>header{position:sticky;top:0;z-index:1000;box-shadow:0 5px 18px rgba(15,18,34,.14)}
+nav{overflow:visible;overflow-x:visible;flex-wrap:wrap;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap}
+/* Monthly charts: clean stacked bars without axis scale endpoints or track frame */
+.monthly-chart{border:0;box-shadow:none;background:transparent;padding:10px 4px 8px;border-radius:0}
+.monthly-chart-grid{gap:24px}
+.hchart-track{height:18px;background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible;gap:0}
+.hchart-segment{border-radius:0!important;box-shadow:none}
+.hchart-segment:first-child,.hchart-segment:last-child{border-radius:0!important}
+.hchart{gap:16px}
+@media(max-width:720px){
+  nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:0;gap:5px;overflow:visible}
+  nav a{min-width:0;white-space:nowrap;justify-content:center;padding:7px 4px;font-size:clamp(10px,2.9vw,12px)}
+  .monthly-chart{padding:8px 0 12px}
+  .monthly-chart-grid{gap:18px}
+}
+
+/* ปรับให้อ่านง่าย: ตัวหนังสือไม่เล็กกว่า 12px (ชื่อเดือนใต้กราฟบนโทรศัพท์ 11px) และเทาเข้มขึ้น */
+:root:not([data-theme=dark]){--mute:#566178}
+#lmsg,.row.h small,.fig small,.key,.cols button .col-value,.mlab,.monthly-chart-head p,.monthly-chart-summary span,.hchart-label small,.hchart-counts,.monthly-chart-empty,.tag,.sumr dt{font-size:13px}
+.row.h,.chip,.heat th,.heat td,.heat .q,.hchart-label b,.hchart-total,.monthly-chart-total,.body dt{font-size:13px}
+.chip .n,.hchart-label small,.hchart-counts,.tag{font-size:12px}
+.cols button[data-tip]:is(:hover,:focus-visible)::after{font-size:13px}
+:root:not([data-theme=dark]) :is(.chip .n,.tag.no){color:#566178}:root:not([data-theme=dark]) .chip.on .n{color:#2b6a4d}:root:not([data-theme=dark]) .h1{color:#755510!important}
+.hchart-row{grid-template-columns:100px minmax(0,1fr) 32px}
+/* ลูกศรบอกว่ากดเปิดได้ */
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;margin-inline:3px 5px;border:solid var(--link);border-width:0 2px 2px 0;rotate:-45deg;flex:none;transition:rotate .16s ease}
+details[open]>summary{margin-bottom:12px}details[open]>summary::before{rotate:45deg}
+/* iPad: ช่องปีไม่ถูกตัด รหัสอุปกรณ์ชิดซ้ายตรงกับจุดสี */
+.mon label:nth-child(2){min-width:110px}
+@media(min-width:721px) and (max-width:1180px){.chip{display:grid;grid-template-columns:7px minmax(0,1fr);gap:0 8px}.chip .n{grid-column:2;margin:0}}
+@media(min-width:721px) and (max-width:980px){.live{width:100%;justify-content:space-between}}
+@media(max-width:720px){nav a{font-size:clamp(12px,3.3vw,14px)}.chip{font-size:14px}.sumr dt{font-size:12px}.mlab{font-size:11px;letter-spacing:-.3px}.fig small{font-size:12px}}
+@media(max-width:480px){.hchart-row{grid-template-columns:86px minmax(0,1fr) 28px}.hchart-label b{font-size:13px}.hchart-label small,.hchart-counts{font-size:12px}}
+@media(max-width:390px){.cols button .col-value{font-size:12px}}
+/* กราฟรายสัปดาห์แบบมน และหัวสัปดาห์เด่น */
+.hchart{gap:18px}.hchart-row{grid-template-columns:128px minmax(0,1fr) 36px;gap:14px}
+.hchart-label b{font-size:17px;line-height:1.35}.hchart-label small{font-size:13px}
+.hchart-track{height:24px;gap:3px}
+.hchart-segment,.hchart-segment:first-child,.hchart-segment:last-child{flex:0 1 auto;min-width:10px;border-radius:99px!important}.hchart-segment[style^="width:0%"]{display:none}
+.hchart-counts{font-size:13px}.hchart-total{font-size:19px}
+.monthly-chart-summary i{border-radius:50%;width:10px;height:10px}
+.row.h{border:0;padding:0 0 14px;align-items:stretch}.row.h>span:first-child{align-self:end;font-size:14px;color:var(--ink)}
+.row.h>span:not(:first-child){padding:11px 14px;border-radius:12px;background:linear-gradient(112deg,#2b2348,#4a3170);color:#fff;font-size:18px;font-weight:700;line-height:1.35}.row.h>span:not(:first-child) small{margin-top:3px;color:#e6def3;font-size:13px;line-height:1.55}
+@media(max-width:980px){.row.h>span:not(:first-child){padding:9px 9px;font-size:16px}.row.h>span:not(:first-child) small{font-size:12px}}
+@media(max-width:720px){.wkbox h2{font-size:20px}.wkbox header span{font-size:14px}}
+@media(max-width:480px){.hchart-row{grid-template-columns:96px minmax(0,1fr) 26px;gap:10px}.hchart-label b{font-size:16px}.hchart-label small,.hchart-counts{font-size:12px}.hchart-track{height:20px}.hchart-total{font-size:17px}}
 </style></head><body>
-<header><div class="w"><b>ติดตามอุปกรณ์ทำงานสูง</b><nav aria-label="เมนูหลัก"><a href="#overview">ภาพรวมรายเดือน</a><a href="#year">สรุปทั้งปี</a><a href="#devices">รายการอุปกรณ์</a><a href="#letters">ทะเบียนหนังสือ</a></nav></div></header>
+<header><div class="w"><b>ติดตามอุปกรณ์ทำงานสูง</b><nav aria-label="เมนูหลัก"><a href="#overview">ภาพรวมรายเดือน</a><a href="#year">สรุปทั้งปี</a><a href="#letters">ทะเบียนหนังสือ</a></nav></div></header>
 <main class="w">
 <p id="net" class="note s" role="status" style="margin-bottom:24px" hidden></p>
-<div class="live s" id="live" style="margin-bottom:16px" hidden><span id="lmsg" class="mute" role="status"></span><button id="lrl">อ่านชีตอีกครั้ง</button></div>
+<div class="tools"><div class="mon"><label class="f">เดือน<select id="mo"></select></label><label class="f">ปี<select id="yr"></select></label><label class="f">จุดรวมงาน<select id="oh"></select></label></div><div class="live s" id="live" hidden><span id="lmsg" class="mute" role="status"></span><button id="lrl">อ่านชีตอีกครั้ง</button></div></div>
 <p id="nohub" class="note s" style="margin-bottom:20px" hidden></p>
-<div class="mon"><label class="f">เดือน<select id="mo"></select></label><label class="f">ปี<select id="yr"></select></label><label class="f">จุดรวมงาน<select id="oh"></select></label></div>
 <section id="v-overview"></section>
 <section id="gate" hidden><h1>ยังไม่ได้ใส่ลิงก์เชื่อมชีต</h1><p>เปิดไฟล์ index.html แล้ววางลิงก์ Web App จาก Apps Script ในบรรทัดบนสุดที่เขียนว่า WEBAPP</p></section>
-<section id="v-devices" hidden>
-<h1>รายการอุปกรณ์</h1>
-<div class="filt"><label class="f">ค้นหา<input id="q" type="search" placeholder="รหัสอุปกรณ์ กฟฟ. เลขหนังสือ หรือสาเหตุ"></label>
-<label class="f">จุดรวมงาน<select id="fh"></select></label><label class="f">สัปดาห์<select id="fw"></select></label>
-<label class="f">สถานะ<select id="fs"><option value="">ทั้งหมด</option><option value="wait">ยังไม่ตอบกลับ</option><option value="done">ตอบกลับแล้ว</option><option value="nocause">ยังมีเหตุการณ์ไม่พบสาเหตุ</option></select></label></div>
-<div class="pair" style="align-items:center"><p id="cnt" role="status"></p><button id="tsv">คัดลอกตาราง</button></div>
-<table class="stack"><thead><tr><th>รหัสอุปกรณ์</th><th>จุดรวมงาน</th><th>สัปดาห์</th><th>เหตุการณ์</th><th>พบสาเหตุ</th><th>สถานะ</th><th>เลขหนังสือ</th></tr></thead><tbody id="tb"></tbody></table>
-<div id="more"></div>
-</section>
 <section id="v-letters" hidden></section>
 <section id="v-year" hidden></section>
 </main>
@@ -139,7 +475,7 @@ const BAKED=JSON.parse(document.getElementById('data').textContent);let MAP=BAKE
 const last=()=>Object.keys(DATA).sort().at(-1);
 let CUR=last(),C=null,P,W,HUBS,MS,RA={},ZA={};
 let R={},Z={},db=null,ready=false,open=null,ask=false,busy=false;
-const F={q:'',h:'',w:'',s:'',o:''};
+const F={o:''};
 const noN=()=>({hub:'',edit:'',ids:{},rn:'',rd:''});let N=noN();
 const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const now=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -156,24 +492,27 @@ let tt;const toast=s=>{$('toast').textContent=s;clearTimeout(tt);tt=setTimeout((
 const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s);toast(m)}catch{toast('คัดลอกไม่สำเร็จ เบราว์เซอร์ไม่อนุญาต')}};
 
 // ---------- ภาพรวม ----------
-const repeats=()=>{const ids=[...new Set(C.map(c=>c.id))].map(id=>[id,C.filter(c=>c.id==id)]).filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length||sum(b[1])-sum(a[1]));
- return`${ids.length?`<h2 style="padding-block:28px 12px">ทำงานสูงซ้ำมากกว่า 1 สัปดาห์</h2><div>${ids.map(([id,a])=>`<button class="rep" data-find="${id}"><span><b>${id}</b><br><span class="s mute">${a[0].h}</span></span><span class="wk">${W.map((w,i)=>{const c=a.find(c=>c.w==i);return`<i class="${c?'y':''}" title="${w}">${c?c.e.length:'–'}</i>`}).join('')}</span></button>`).join('')}</div><p class="s mute" style="padding-top:8px">ช่องเรียงตามสัปดาห์ที่ 1–${W.length} ตัวเลขคือจำนวนครั้งที่ทำงาน</p>`:''}`};
 const chip=(c,w)=>`<button class="chip ${memo(c)?'on':''}" data-open="${c.n}" aria-label="${c.id} ${w} ${stt(c)}">${c.id}<span class="n">${c.e.length} ครั้ง</span></button>`;
 function overview(){const A=C.filter(c=>!F.o||c.h==F.o),done=A.filter(memo).length,wait=A.length-done,cnt=h=>A.filter(c=>c.h==h&&!memo(c)).length;
  const hubs=HUBS.filter(h=>!F.o||h==F.o).sort((a,b)=>cnt(b)-cnt(a)||a.localeCompare(b,'th'));
- $('v-overview').style.setProperty('--wk',W.length);$('v-overview').innerHTML=`<div class="top"><div><h1>${F.o?F.o+' ':''}ตอบกลับแล้ว ${done} จาก ${A.length} รายการ</h1><p class="mute">อุปกรณ์ที่ทำงานตั้งแต่ 3 ครั้งต่อสัปดาห์ เดือน${MS}</p></div>
- <div><div class="pair"><span><b>${done}</b>ตอบกลับแล้ว</span><span><b>${wait}</b>ยังไม่ตอบกลับ</span></div><div class="split" aria-hidden="true"><i style="width:${done/A.length*100}%"></i></div></div></div>
- <div class="key"><span><em class="d"></em>ตอบกลับแล้ว</span><span><em class="nr"></em>ยังไม่ตอบกลับ</span></div>
+ const chartCard=(title,description,unit,series,rows)=>{
+  const totals=rows.map(r=>r.values.reduce((n,v)=>n+v,0)),max=Math.max(1,...totals),scale=max,grand=totals.reduce((n,v)=>n+v,0);
+  const summary=series.map((s,i)=>({ ...s,total:rows.reduce((n,r)=>n+r.values[i],0) }));
+  return `<article class="monthly-chart"><div class="monthly-chart-head"><div><h2>${title}</h2><p>${description}</p></div><span class="monthly-chart-total">รวม ${grand.toLocaleString('th-TH')} ${unit}</span></div>
+   <div class="monthly-chart-summary">${summary.map(s=>`<span><i style="background:${s.color}"></i>${s.name} ${s.total.toLocaleString('th-TH')}</span>`).join('')}</div>
+   ${rows.length?`<div class="hchart">${rows.map((r,i)=>{const total=totals[i];return `<div class="hchart-row"><div class="hchart-label"><b>สัปดาห์ที่ ${i+1}</b><small>${e(r.period)}</small></div><div class="hchart-main"><div class="hchart-track" role="img" aria-label="สัปดาห์ ${i+1} รวม ${total} ${unit}: ${series.map((s,j)=>s.name+' '+r.values[j]).join(', ')}" title="${series.map((s,j)=>s.name+' '+r.values[j]).join(' · ')}"><span class="hchart-segment" style="width:${r.values[0]/scale*100}%;background:${series[0].color}"></span><span class="hchart-segment" style="width:${r.values[1]/scale*100}%;background:${series[1].color}"></span></div><div class="hchart-counts">${series.map((s,j)=>`<span>${s.name} ${r.values[j].toLocaleString('th-TH')}</span>`).join('')}</div></div><b class="hchart-total">${total.toLocaleString('th-TH')}</b></div>`}).join('')}</div>`:`<div class="monthly-chart-empty">ไม่มีข้อมูลในช่วงนี้</div>`}
+  </article>`;
+ };
+ const eventRows=W.map((period,i)=>{const events=A.filter(c=>c.w==i).flatMap(c=>c.e);return{period,values:[events.filter(x=>x.f).length,events.filter(x=>!x.f).length]}});
+ const replyRows=W.map((period,i)=>{const records=A.filter(c=>c.w==i);return{period,values:[records.filter(memo).length,records.filter(c=>!memo(c)).length]}});
+ $('v-overview').style.setProperty('--wk',W.length);$('v-overview').innerHTML=`<div><h1>${F.o?F.o+' ':''}เดือน${MS}</h1><p class="mute">อุปกรณ์ที่ทำงานตั้งแต่ 3 ครั้งต่อสัปดาห์ แยกตามจุดรวมงานและสัปดาห์</p></div>
+ <div class="sumr"><dl>${[['อุปกรณ์ทั้งหมด',A.length],['<i class="d"></i>ตอบกลับแล้ว',done],['<i></i>ยังไม่ตอบกลับ',wait]].map(([l,n])=>`<div><dt>${l}</dt><dd>${n} <small>รายการ</small></dd></div>`).join('')}</dl><div class="prog"><i aria-hidden="true"><b style="width:${A.length?done/A.length*100:0}%"></b></i><span>ตอบกลับแล้ว <b>${pct(done,A.length)}</b></span></div></div>
+ <div class="monthly-chart-grid">${chartCard('จำนวนเหตุการณ์รายสัปดาห์','เปรียบเทียบเหตุการณ์ที่พบสาเหตุและยังไม่พบสาเหตุ','เหตุการณ์',[{name:'พบสาเหตุ',color:'#d5a03a'},{name:'ไม่พบสาเหตุ',color:'#aeb8c9'}],eventRows)}${chartCard('สถานะตอบกลับรายสัปดาห์','จำนวนอุปกรณ์ที่ตอบกลับแล้วและยังค้างในแต่ละสัปดาห์','รายการ',[{name:'ตอบกลับแล้ว',color:'#16835c'},{name:'ยังไม่ตอบกลับ',color:'#cbd2df'}],replyRows)}</div>
  <div class="ph">${W.map((w,i)=>{const a=A.filter(c=>c.w==i);return`<section class="wkbox"><header><h2>สัปดาห์ที่ ${i+1}</h2><span>${w}</span><b>${a.length?`ตอบแล้ว ${a.filter(memo).length}/${a.length}`:'ไม่มีรายการ'}</b></header>${hubs.map(h=>[h,a.filter(c=>c.h==h)]).filter(x=>x[1].length).map(([h,b])=>`<div class="hb"><div class="hub"><h3>${h}</h3><span class="s mute">ตอบแล้ว ${b.filter(memo).length}/${b.length}</span></div>${b.map(c=>chip(c,w)).join('')}</div>`).join('')}</section>`}).join('')}</div>
  <div class="dk"><div class="row h"><span>จุดรวมงาน</span>${W.map((w,i)=>{const a=A.filter(c=>c.w==i);return`<span>สัปดาห์ที่ ${i+1}<small>${w}<br>${a.length?`ตอบแล้ว ${a.filter(memo).length}/${a.length}`:'ไม่มีรายการ'}</small></span>`}).join('')}</div>
  ${hubs.map(h=>{const a=C.filter(c=>c.h==h);return`<div class="row"><div class="hub"><b>${h}</b><span class="s mute">ตอบแล้ว ${a.filter(memo).length}/${a.length}</span></div>${W.map((w,i)=>{const b=a.filter(c=>c.w==i);return`<div class="cell">${b.map(c=>chip(c,w)).join('')}</div>`}).join('')}</div>`}).join('')}</div>`}
-const sum=a=>a.reduce((s,c)=>s+c.e.length,0);
 
-// ---------- รายการ ----------
-const rows=()=>{const q=F.q.trim().toLowerCase();return C.filter(c=>(!F.h||c.h==F.h)&&(F.w===''||c.w==F.w)&&(!F.s||(F.s=='wait'?!memo(c):F.s=='done'?memo(c):nf(c)<c.e.length))&&(!q||[c.id,c.h,memo(c),R[c.n]?.rn,...evs(c).flatMap(x=>[x.o,x.c])].join(' ').toLowerCase().includes(q)))};
-function devices(){const a=rows();$('cnt').textContent=`${a.length} รายการ ${sum(a)} เหตุการณ์`;
- $('tb').innerHTML=a.map(c=>`<tr>${[`<button class="txt" data-open="${c.n}">${c.id}</button>`,c.h,W[c.w],`${c.e.length} ครั้ง`,`${dots(c)} ${nf(c)}/${c.e.length}`,st(c),`<span class="s">${e(memo(c))||'–'}</span>`].map((v,i)=>`<td data-l="${['รหัส','จุดรวมงาน','สัปดาห์','เหตุการณ์','พบสาเหตุ','สถานะ','เลขหนังสือ'][i]}">${v}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="7" style="padding-left:0">ไม่พบรายการตามเงื่อนไขนี้ ลองล้างคำค้นหรือเลือกสถานะเป็นทั้งหมด</td></tr>';$('more').innerHTML=repeats()}
-const tsv=()=>[['ลำดับ','รหัสอุปกรณ์','จุดรวมงาน','สัปดาห์','เหตุการณ์','พบสาเหตุ','ไม่พบสาเหตุ','สถานะ','เลขหนังสือ','เลขรับ'],...rows().map(c=>{const r=R[c.n]||{};return[c.no,c.id,c.h,W[c.w],c.e.length,nf(c),c.e.length-nf(c),stt(c),memo(c),r.rn]})].map(r=>r.map(v=>String(v??'').replace(/\s+/g,' ').replace(/^[=+@-]/,"'$&")).join('\t')).join('\n');
+const sum=a=>a.reduce((s,c)=>s+c.e.length,0);
 
 // ---------- ทะเบียนหนังสือ ----------
 const letters=()=>{const m=new Map;for(const c of C){const k=memo(c);if(k)m.has(k)?m.get(k).push(c):m.set(k,[c])}return[...m]};
@@ -239,7 +578,7 @@ const cnt=(a,f)=>a.filter(f).length,pct=(a,b)=>b?Math.round(a/b*100)+'%':'–',u
 function yearV(){const op=$('v-year').querySelector('details')?.open;const y=CUR.slice(0,4),E=Object.entries(DATA).filter(([k])=>k.startsWith(y)).flatMap(([k,x])=>x.c.flatMap(c=>c.e.map((v,i)=>({id:c.id,m:k.slice(5)-1,k:v.k.slice(0,3),f:v.f,o:v.o,h:c.h,rep:!!memo(c),one:!i,g:v.g})))),L=E.filter(x=>x.one),done=cnt(L,x=>x.rep),found=cnt(E,x=>x.f);
  const has=MON.map((_,i)=>E.some(x=>x.m==i)),act=has.filter(Boolean).length;
  const chart=(a,f,c1,c2,l1,l2,unit)=>{const T=MON.map((_,i)=>{const b=a.filter(x=>x.m==i),p=cnt(b,f);return[b.length,p]}),mx=Math.max(1,...T.map(x=>x[0]));
-  return`<div class="key"><span><em class="${c1}"></em>${l1}</span><span><em class="${c2}"></em>${l2}</span></div><div class="cols">${T.map(([n,p],i)=>{const k=y+'-'+String(i+1).padStart(2,'0'),go=DATA[k];return n?`<button class="${go?'go':''}" ${go?`data-goto="${k}"`:''} data-tip="${FULL[i]} ${y}\n${l1} ${p} ${unit}\n${l2} ${n-p} ${unit}" aria-label="${FULL[i]} ${l1} ${p} ${l2} ${n-p} ${unit}"><b>${n}</b>${n-p?`<i class="${c2}" style="height:${(n-p)/mx*80}%"></i>`:''}${p?`<i class="${c1}" style="height:${p/mx*80}%"></i>`:''}</button>`:'<span></span>'}).join('')}</div><div class="mlab">${MON.map((x,i)=>`<span class="${has[i]?'y':''}">${x}</span>`).join('')}</div>`};
+  return`<div class="key"><span><em class="${c1}"></em>${l1}</span><span><em class="${c2}"></em>${l2}</span></div><div class="cols">${T.map(([n,p],i)=>{const k=y+'-'+String(i+1).padStart(2,'0'),go=DATA[k];return n?`<button class="${go?'go':''}" ${go?`data-goto="${k}"`:''} data-tip="${FULL[i]} ${y}\n${l1} ${p} ${unit}\n${l2} ${n-p} ${unit}" aria-label="${FULL[i]} ${l1} ${p} ${l2} ${n-p} ${unit}"><span class="col-value">${n}</span><span class="bar-well">${n-p?`<i class="bar-seg ${c2}" style="height:${(n-p)/mx*88}%"></i>`:''}${p?`<i class="bar-seg ${c1}" style="height:${p/mx*88}%"></i>`:''}</span></button>`:'<span class="chart-empty"></span>'}).join('')}</div><div class="mlab">${MON.map((x,i)=>`<span class="${has[i]?'y':''}">${x}</span>`).join('')}</div>`};
  // ตารางความร้อน: แถว x 12 เดือน สีเข้มตามจำนวนครั้ง
  const heat=(key,name,reply,total)=>{const K=uniq(E.map(x=>x[key])).map(k=>[k,E.filter(x=>x[key]==k)]).sort((a,b)=>b[1].length-a[1].length||String(a[0]).localeCompare(b[0],'th'));
   const row=(k,a,s)=>{const l=a.filter(x=>x.one);return`<tr class="${s?'sum':''}"><td>${e(k)}</td>${MON.map((_,i)=>{const n=cnt(a,x=>x.m==i);return`<td class="${has[i]?'':'z'}"><span class="q ${s||!n?'':n>=20?'h3':n>=10?'h2':'h1'}">${n||'–'}</span></td>`}).join('')}<td><b>${a.length}</b></td><td>${cnt(a,x=>x.f)}</td>${reply?`<td>${cnt(l,x=>x.rep)}/${l.length}</td>`:''}</tr>`};
@@ -249,11 +588,11 @@ function yearV(){const op=$('v-year').querySelector('details')?.open;const y=CUR
  <div class="fig"><div><small>รายการอุปกรณ์</small><b>${L.length}</b><small>${uniq(L.map(x=>x.id)).length} รหัสไม่ซ้ำ</small></div><div><small>เหตุการณ์</small><b>${E.length}</b><small>T/L ${cnt(E,x=>x.k=='T/L')} · T/R ${cnt(E,x=>x.k=='T/R')}</small></div><div><small>พบสาเหตุ</small><b>${pct(found,E.length)}</b><small>${found} จาก ${E.length} เหตุการณ์</small></div><div class="hi"><small>ตอบกลับแล้ว</small><b>${pct(done,L.length)}</b><small>ยังค้าง ${L.length-done} รายการ</small></div></div>
  <div class="two"><div><h2>เหตุการณ์รายเดือน</h2>${chart(E,x=>x.f,'c1','c2','พบสาเหตุ','ไม่พบสาเหตุ','เหตุการณ์')}</div><div><h2>การตอบกลับรายเดือน</h2>${chart(L,x=>x.rep,'c3','c4','ตอบกลับแล้ว','ยังไม่ตอบกลับ','รายการ')}</div></div>
  <h2 style="padding-top:28px">แต่ละจุดรวมงานทำงานกี่ครั้งในแต่ละเดือน</h2><div class="key"><span><em class="h1"></em>1–9 ครั้ง</span><span><em class="h2"></em>10–19 ครั้ง</span><span><em class="h3"></em>20 ครั้งขึ้นไป</span></div>${heat('h','จุดรวมงาน',true)}
- <h2 style="padding-top:28px">ทำงานสูงซ้ำมากกว่า 1 สัปดาห์</h2><div>${rep.slice(0,10).map(([id,a,n])=>`<div class="rep"><span><b>${e(id)}</b><br><span class="s mute">${e(a[0].h)}</span></span><span style="text-align:end"><b>${a.length} สัปดาห์</b><br><span class="s mute">${n} ครั้ง</span></span></div>`).join('')||'<p>ยังไม่มีอุปกรณ์ที่ทำงานสูงซ้ำ</p>'}</div>${rep.length>10?`<p class="s mute">แสดง 10 จาก ${rep.length} รหัส ดูทั้งหมดได้ในชีต Sum ${y}</p>`:''}
- <details><summary>แยกตาม กฟฟ. ที่รับผิดชอบ</summary>${heat('o','กฟฟ.',false)}</details>`;if(op)$('v-year').querySelector('details').open=true}
+ <details><summary>แยกตาม กฟฟ. ที่รับผิดชอบ</summary>${heat('o','กฟฟ.',false)}</details>
+ <h2 style="padding-top:28px">ทำงานสูงซ้ำมากกว่า 1 สัปดาห์</h2><div>${rep.slice(0,10).map(([id,a,n])=>`<div class="rep"><span><b>${e(id)}</b><br><span class="s mute">${e(a[0].h)}</span></span><span style="text-align:end"><b>${a.length} สัปดาห์</b><br><span class="s mute">${n} ครั้ง</span></span></div>`).join('')||'<p>ยังไม่มีอุปกรณ์ที่ทำงานสูงซ้ำ</p>'}</div>${rep.length>10?`<p class="s mute">แสดง 10 จาก ${rep.length} รหัส ดูทั้งหมดได้ในชีต Sum ${y}</p>`:''}`;if(op)$('v-year').querySelector('details').open=true}
 
 // ---------- การทำงาน ----------
-const V={overview,year:yearV,devices,letters:lettersV};
+const V={overview,year:yearV,letters:lettersV};
 const view=()=>{const h=location.hash.slice(1);return V[h]?h:'overview'};
 function route(){if(!C){for(const k in V)$('v-'+k).hidden=true;document.querySelectorAll('.mon,nav').forEach(x=>x.hidden=true);$('gate').hidden=CLAUDE||!!URLX;return}
  $('gate').hidden=true;document.querySelectorAll('.mon,nav').forEach(x=>x.hidden=false);const v=view();for(const k in V)$('v-'+k).hidden=k!=v;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('mo').parentElement.hidden=v=='year';$('oh').parentElement.hidden=v!='overview';V[v]();scrollTo(0,0);}
@@ -262,7 +601,6 @@ function refresh(){if(!C)return;const v=view();if(v=='letters'&&document.activeE
 addEventListener('hashchange',()=>{if($('dlg').open)$('dlg').close();route()});
 document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const s=b.dataset;
  if(s.open){open=s.open;ask=false;detail()}else if('close'in s)$('dlg').close();
- else if(s.find){F.q=s.find;F.h=F.w=F.s='';sync();location.hash='devices';route()}
  else if(s.numc){const c=C.find(c=>c.n==s.numc),k=memo(c);$('dlg').close();numFor(c.h,k?C.filter(x=>x.h==c.h&&memo(x)==k):[c],k)}
  else if('ask'in s){ask=true;detail()}else if('nodel'in s){ask=false;detail()}
  else if(s.del){if(!await unlock())return;b.disabled=true;const c=C.find(c=>c.n==s.del),k=c.k;let m='';try{if(own(c))await db.doc('replies/'+k).set({...RA[k],rn:'',rd:''});else await db.doc('replies/'+k).delete();m='ลบเลขรับแล้ว'}catch{m='ลบไม่สำเร็จ ลองอีกครั้ง'}toast(m);ask=false;detail()}
@@ -271,26 +609,24 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  else if(s.remind){const a=C.filter(c=>c.h==s.remind&&!memo(c));copy(`ขอติดตามผลการตรวจสอบและหนังสือตอบกลับกรณีอุปกรณ์ทำงานสูง เดือน${MS}\n${s.remind} ค้างตอบ ${a.length} รายการ\n`+a.map(c=>`- ${c.id} สัปดาห์ ${W[c.w]} ทำงาน ${c.e.length} ครั้ง ยังไม่พบสาเหตุ ${c.e.length-nf(c)} เหตุการณ์`).join('\n'),'คัดลอกข้อความติดตามแล้ว')}
  else if(b.id=='lrl')load();else if(s.goto){picked=true;month(s.goto);sync();location.hash='overview'}
  else if(b.id=='ncl'){N=noN();lettersV()}
- else if(b.id=='tsv')copy(tsv(),'คัดลอกแล้ว วางใน Google Sheets ได้เลย');
 });
 document.addEventListener('input',ev=>{const t=ev.target,s=t.dataset;
- if(['q','fh','fw','fs'].includes(t.id)){F[{q:'q',fh:'h',fw:'w',fs:'s'}[t.id]]=t.value;devices();return}
  if(t.id=='oh'){F.o=t.value;overview();keep();return}
- if(t.id=='mo'||t.id=='yr'){let k=$('yr').value+'-'+$('mo').value;if(!DATA[k])k=Object.keys(DATA).filter(x=>x.startsWith($('yr').value)).sort().at(-1);N=noN();F.h=F.w='';picked=true;month(k);sync();route();$(t.id).focus();keep();return}
+ if(t.id=='mo'||t.id=='yr'){let k=$('yr').value+'-'+$('mo').value;if(!DATA[k])k=Object.keys(DATA).filter(x=>x.startsWith($('yr').value)).sort().at(-1);N=noN();picked=true;month(k);sync();route();$(t.id).focus();keep();return}
  if(s.n){N[s.n]=t.value;keep();if(s.n=='hub'){N.ids={};$('nf').outerHTML=numForm();$('n-hub').focus()}return}
  if(s.nid)N.ids[s.nid]=t.checked});
 document.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target;if(f.id=='nf')return saveNum();
  const i=f.dataset.circ;if(i==null)return;if(!db||!ready)return toast('ยังเชื่อมต่อฐานข้อมูลไม่ได้');if(!await unlock())return;const b=f.querySelector('button');b.disabled=true;
  try{await db.doc('circulars/'+P+'w'+i).set({w:+i,no:$('cn'+i).value.trim(),sent:$('cs'+i).value});toast('บันทึกหนังสือเวียนแล้ว')}catch{toast('บันทึกไม่สำเร็จ ตรวจสอบสิทธิ์แล้วลองอีกครั้ง')}b.disabled=false});
 $('dlg').addEventListener('click',ev=>{if(ev.target==$('dlg'))$('dlg').close()});
-const sync=()=>{$('q').value=F.q;$('fh').value=F.h;$('oh').value=F.o;$('fw').value=F.w;$('fs').value=F.s};
+const sync=()=>{$('oh').value=F.o};
 // สลับเดือน: ข้อมูล เลขหนังสือ และตัวเลือกทั้งหมดผูกกับเดือนที่เลือก
 const pick=(o,p)=>Object.fromEntries(Object.entries(o).filter(([k])=>k.startsWith(p)).map(([k,v])=>[k.slice(p.length),v]));
 function shared(){R=RA;Z=pick(ZA,P+'w')}
 function month(k){CUR=k;const[y,m]=k.split('-'),nh=new Set(DATA[k].c.filter(c=>c.h==NOHUB).map(c=>c.o1||'(ว่าง)'));$('nohub').hidden=!nh.size;$('nohub').textContent=nh.size?`${[...nh].join(', ')} ยังไม่มีจุดรวมงาน เพิ่มได้ในชีต แท็บ ข้อมูลคำนวณ 2569 คอลัมน์ N และ O`:'';C=DATA[k].c;P=k+'-';W=DATA[k].w.map(x=>/\.$/.test(x)?x:`${x} ${MON[m-1]} ${y}`);HUBS=[...new Set(C.map(c=>c.h))].sort((a,b)=>a.localeCompare(b,'th'));MS=FULL[m-1]+' '+y;shared();
  $('yr').innerHTML=[...new Set(Object.keys(DATA).map(x=>x.slice(0,4)))].sort().map(x=>`<option ${x==y?'selected':''}>${x}</option>`).join('');
  $('mo').innerHTML=FULL.map((x,i)=>{const v=String(i+1).padStart(2,'0'),has=DATA[y+'-'+v];return`<option value="${v}" ${v==m?'selected':''} ${has?'':'disabled'}>${x}${has?'':' (ยังไม่มีข้อมูล)'}</option>`}).join('');
- if(!HUBS.includes(F.o))F.o='';$('fh').innerHTML=$('oh').innerHTML='<option value="">ทั้งหมด</option>'+HUBS.map(h=>`<option>${h}</option>`).join('');$('oh').value=F.o;$('fw').innerHTML='<option value="">ทั้งหมด</option>'+W.map((w,i)=>`<option value="${i}">${w}</option>`).join('')}
+ if(!HUBS.includes(F.o))F.o='';$('oh').innerHTML='<option value="">ทั้งหมด</option>'+HUBS.map(h=>`<option>${h}</option>`).join('');$('oh').value=F.o}
 const stateOf=()=>({F,N,CUR}),keep=()=>window.claude?.hot?.snapshot?.(stateOf);
 const net=s=>{$('net').hidden=!s;$('net').textContent=s||''};
 const boot=d=>{if(!C&&!CUR)return route();month(DATA[d?.CUR]?d.CUR:CUR);if(d?.N)N={...noN(),...d.N};if(d?.F)Object.assign(F,d.F);if(!HUBS.includes(F.o))F.o='';sync();route()};
